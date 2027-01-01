@@ -1,6 +1,6 @@
 # alsoRE
 
-**Reverse engineering without the chores.** Install your tools and their plugins, look into a file, run it in Windows
+**Reverse engineering, all on one bench.** Install your tools and their plugins, look into a file, run it in Windows
 Sandbox when you need to, and connect your coding agents and local models to the same setup.
 
 [Download for Windows](https://github.com/papiniz/alsoRE/releases/latest/download/alsoRE-Setup.exe) ·

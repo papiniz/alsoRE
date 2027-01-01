@@ -26,7 +26,7 @@
       .map((item) => item.node)
       .filter((n) => {
         const r = n.getBoundingClientRect();
-        return r.width && r.bottom > 0 && r.top < innerHeight && !n.closest(".reveal:not(.in)");
+        return r.width && r.bottom > 0 && r.top < innerHeight && !n.closest(".reveal:not(.in), .pinned .step:not(.on)");
       });
 
   function sample(elements) {
