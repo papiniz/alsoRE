@@ -8,7 +8,7 @@
 <meta name="description" content="Reverse engineering araçlarını, eklentilerini, modellerini ve analizini tek uygulamada toplayan Windows masaüstü uygulaması.">
 <meta property="og:title" content="alsoRE">
 <meta property="og:image" content="https://papiniz.github.io/alsoRE/img/store.png">
-<link rel="icon" href="img/logo.png">
+<link rel="icon" href="img/logo.png?v=2">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.className = "motion";</script>
 <style>
 :root { --paper: #f2f0ea; --plate: #faf9f5; --ink: #121110; --muted: #5b564d; --red: #d8161d; color-scheme: light; }
@@ -112,7 +112,7 @@ section { padding: 0 0 84px; }
 #zoom { margin: auto; padding: 0; border: 0; background: none; max-width: 96vw; max-height: 94vh; cursor: zoom-out; }
 #zoom img { display: block; max-width: 96vw; max-height: 94vh; border: 3px solid var(--ink); background: var(--plate); }
 #zoom::backdrop { background: rgb(242 240 234 / 0.94); }
-@media (max-width: 1000px) { section > .rule { margin-bottom: 66px; }
+section > .rule { margin-bottom: 66px; }
 .two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; align-items: center; }
 .two + .two, .two + .gallery { margin-top: 64px; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 36px; }
@@ -147,7 +147,7 @@ html body #star .head path + path { display: none; }
 <dialog id="zoom"><img alt=""></dialog>
 <div class="wrap">
   <header>
-    <a class="brand" href="./"><img src="img/logo.png" alt="">alsoRE</a>
+    <a class="brand" href="./"><img src="img/logo.png?v=2" alt="">alsoRE</a>
     <nav>
       <a href="#araclar" data-en="Toolbox" data-de="Werkzeuge" data-ru="Инструменты">Araçlar</a>
       <a href="#analiz" data-en="Analysis" data-de="Analyse" data-ru="Анализ">Analiz</a>
@@ -185,7 +185,7 @@ html body #star .head path + path { display: none; }
       </div>
       <canvas id="art" aria-hidden="true"></canvas>
       </div>
-      <img class="shot" src="img/store.png" width="1600" height="1040" alt="alsoRE uygulama mağazası">
+      <img class="shot" src="img/store.png?v=2" width="1600" height="1040" alt="alsoRE uygulama mağazası">
     </div>
 
     <section id="araclar">
@@ -219,7 +219,7 @@ html body #star .head path + path { display: none; }
               <h2 data-en="Read the file first" data-de="Erst die Datei lesen" data-ru="Сначала прочитайте файл">Önce dosyayı oku</h2>
               <p class="muted" data-en="Hashes, sections, entropy, imports, strings, packer hints and an optional VirusTotal lookup. One click opens it in IDA, Ghidra or x64dbg." data-de="Hashes, Sektionen, Entropie, Importe, Zeichenketten, Packer-Hinweise und auf Wunsch eine VirusTotal-Abfrage. Ein Klick öffnet die Datei in IDA, Ghidra oder x64dbg." data-ru="Хеши, секции, энтропия, импорты, строки, признаки упаковщика и по желанию запрос в VirusTotal. Один клик открывает файл в IDA, Ghidra или x64dbg.">Özetler, bölümler, entropi, import'lar, dizgeler, packer ipuçları ve isteğe bağlı VirusTotal sorgusu. Tek tıkla IDA, Ghidra ya da x64dbg'de açılır.</p>
             </div>
-            <figure class="plate"><img class="shot" src="img/triage.png" width="1600" height="1040" alt="Statik dosya incelemesi" loading="lazy"></figure>
+            <figure class="plate"><img class="shot" src="img/triage.png?v=2" width="1600" height="1040" alt="Statik dosya incelemesi" loading="lazy"></figure>
           </article>
           <article class="step">
             <div class="say">
@@ -233,35 +233,35 @@ html body #star .head path + path { display: none; }
               <h2 data-en="The findings that matter" data-de="Die wichtigen Befunde" data-ru="Самые важные находки">Önemli bulgular</h2>
               <p class="muted" data-en="Persistence, data sent, hidden commands and dropped programs, with MITRE ATT&amp;CK codes." data-de="Persistenz, gesendete Daten, versteckte Befehle und abgelegte Programme, mit MITRE-ATT&amp;CK-Codes." data-ru="Закрепление, отправленные данные, скрытые команды и оставленные программы, с кодами MITRE ATT&amp;CK.">Kalıcılık, gönderilen veri, gizlenmiş komutlar ve bırakılan programlar, MITRE ATT&amp;CK kodlarıyla.</p>
             </div>
-            <figure class="plate"><img class="shot" src="img/report.png" width="1600" height="1040" alt="Davranış raporunda önemli bulgular" loading="lazy"></figure>
+            <figure class="plate"><img class="shot" src="img/report.png?v=2" width="1600" height="1040" alt="Davranış raporunda önemli bulgular" loading="lazy"></figure>
           </article>
           <article class="step">
             <div class="say">
               <h2 data-en="What was sent" data-de="Was gesendet wurde" data-ru="Что было отправлено">Ne gönderildi</h2>
               <p class="muted" data-en="Requests with headers and bodies, HTTPS included, and the process behind each one." data-de="Anfragen mit Kopfzeilen und Inhalt, auch über HTTPS, und der Prozess hinter jeder einzelnen." data-ru="Запросы с заголовками и телом, включая HTTPS, и процесс, стоящий за каждым.">Başlıkları ve gövdeleriyle istekler (HTTPS dahil) ve her birinin arkasındaki süreç.</p>
             </div>
-            <figure class="plate"><img class="shot" src="img/network.png" width="1600" height="1040" alt="Gönderilen istekler, başlıklar ve gövdeler" loading="lazy"></figure>
+            <figure class="plate"><img class="shot" src="img/network.png?v=2" width="1600" height="1040" alt="Gönderilen istekler, başlıklar ve gövdeler" loading="lazy"></figure>
           </article>
           <article class="step">
             <div class="say">
               <h2 data-en="Processes and commands" data-de="Prozesse und Befehle" data-ru="Процессы и команды">Süreçler ve komutlar</h2>
               <p class="muted" data-en="The process tree, command lines and decoded PowerShell scripts." data-de="Prozessbaum, Befehlszeilen und entschlüsselte PowerShell-Skripte." data-ru="Дерево процессов, командные строки и расшифрованные сценарии PowerShell.">Süreç ağacı, komut satırları ve çözülmüş PowerShell betikleri.</p>
             </div>
-            <figure class="plate"><img class="shot" src="img/processes.png" width="1600" height="1040" alt="Süreç ağacı ve komut satırları" loading="lazy"></figure>
+            <figure class="plate"><img class="shot" src="img/processes.png?v=2" width="1600" height="1040" alt="Süreç ağacı ve komut satırları" loading="lazy"></figure>
           </article>
           <article class="step">
             <div class="say">
               <h2 data-en="Agents and models" data-de="Agenten und Modelle" data-ru="Агенты и модели">Agentlar ve modeller</h2>
               <p class="muted" data-en="MCP servers, skills and slash commands for Claude Code, Codex, OpenCode and Antigravity, one place for their memory and quota, and local GGUF models from Hugging Face." data-de="MCP-Server, Skills und Slash-Befehle für Claude Code, Codex, OpenCode und Antigravity, Speicher und Kontingent an einem Ort und lokale GGUF-Modelle von Hugging Face." data-ru="MCP-серверы, скиллы и слэш-команды для Claude Code, Codex, OpenCode и Antigravity, их память и квоты в одном месте и локальные GGUF-модели с Hugging Face.">Claude Code, Codex, OpenCode ve Antigravity için MCP sunucuları, skiller ve slash komutları; hafıza ve kotaları tek yerde; Hugging Face'ten yerel GGUF modelleri.</p>
             </div>
-            <figure class="plate"><img class="shot" src="img/pool.png" width="1600" height="1040" alt="MCP ve skill havuzu" loading="lazy"></figure>
+            <figure class="plate"><img class="shot" src="img/pool.png?v=2" width="1600" height="1040" alt="MCP ve skill havuzu" loading="lazy"></figure>
           </article>
           <article class="step">
             <div class="say">
               <h2 data-en="Local models" data-de="Lokale Modelle" data-ru="Локальные модели">Yerel modeller</h2>
               <p class="muted" data-en="Sorted by likes, with a chat for the ones you download." data-de="Nach Likes sortiert, mit Chat für die heruntergeladenen." data-ru="Отсортированы по лайкам, со скачанными можно общаться в чате.">Beğeniye göre sıralı; indirdiklerinle sohbet edebilirsin.</p>
             </div>
-            <figure class="plate"><img class="shot" src="img/models.png" width="1600" height="1040" alt="Model listesi" loading="lazy"></figure>
+            <figure class="plate"><img class="shot" src="img/models.png?v=2" width="1600" height="1040" alt="Model listesi" loading="lazy"></figure>
           </article>
         </div>
       </div>
@@ -291,8 +291,8 @@ html body #star .head path + path { display: none; }
     <span data-en="Free for noncommercial use under the PolyForm Noncommercial License. Analyse only software you are allowed to analyse. Screenshots use sample data." data-de="Für nichtkommerzielle Nutzung frei unter der PolyForm Noncommercial License. Analysiere nur Software, die du analysieren darfst. Die Screenshots zeigen Beispieldaten." data-ru="Бесплатно для некоммерческого использования по лицензии PolyForm Noncommercial. Анализируйте только те программы, которые вам разрешено анализировать. На снимках экрана примерные данные.">PolyForm Noncommercial lisansıyla ticari olmayan kullanım serbesttir. Yalnızca incelemeye yetkili olduğun yazılımlarda kullan. Ekran görüntülerinde örnek veri kullanılmıştır.</span>
   </footer>
 </div>
-<script src="lang.js"></script>
-<script src="scroll.js"></script>
+<script src="lang.js?v=2"></script>
+<script src="scroll.js?v=2"></script>
 <script>
   const rules = [...document.querySelectorAll(".rule")];
   const draw = () => {
@@ -340,8 +340,8 @@ html body #star .head path + path { display: none; }
   }
 </script>
 <script type="module">
-  import { playSplash, scene } from "./splash.js";
-  import { startStar } from "./star.js";
+  import { playSplash, scene } from "./splash.js?v=2";
+  import { startStar } from "./star.js?v=2";
   if (document.documentElement.classList.contains("motion")) {
     const canvas = document.createElement("canvas");
     canvas.className = "splash";
