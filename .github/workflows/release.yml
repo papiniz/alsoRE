@@ -2,6 +2,7 @@ name: release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -19,6 +20,12 @@ jobs:
           node-version: 24
           cache: pnpm
       - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            . -> target/agent
+          cache-on-failure: true
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm sidecar --release
@@ -33,6 +40,7 @@ jobs:
           exit $LASTEXITCODE
       - run: node scripts/build-setup.mjs
       - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
