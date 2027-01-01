@@ -59,7 +59,7 @@
         grains.push({
           x,
           y,
-          color: data[i + 1] > 200 ? "#fff" : data[i + 1] > 120 ? "#a3a3ab" : "#ff4d52",
+          color: data[i] > 150 && data[i + 1] < 90 ? "#d8161d" : data[i + 1] > 180 ? "#fff" : data[i + 1] > 50 ? "#5b564d" : "#121110",
           dx: 20 + Math.random() * 90,
           dy: -60 + Math.random() * 90,
           delay: (x / page.width) * 0.35 + Math.random() * 0.15,
@@ -84,7 +84,7 @@
           if (away >= 0.999) continue;
           if (color !== g.color) ctx.fillStyle = color = g.color;
           ctx.globalAlpha = 1 - away;
-          ctx.fillRect(g.x + g.dx * away * (gathering ? -1 : 1), g.y + g.dy * away + Math.sin(g.x * 0.09 + away * 9) * 9 * away, 1.8, 1.8);
+          ctx.fillRect(g.x + g.dx * away * (gathering ? -1 : 1), g.y + g.dy * away + Math.sin(g.x * 0.09 + away * 9) * 9 * away, 2.3, 2.3);
         }
         if (t < 1) requestAnimationFrame(step);
         else done();

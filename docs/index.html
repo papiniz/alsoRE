@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f0ea">
 <title>alsoRE</title>
 <meta name="description" content="Reverse engineering araçlarını, eklentilerini, modellerini ve analizini tek uygulamada toplayan Windows masaüstü uygulaması.">
 <meta property="og:title" content="alsoRE">
@@ -10,93 +11,94 @@
 <link rel="icon" href="img/logo.png">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.className = "motion";</script>
 <style>
-:root { --bg: #000; --panel: #0e0e10; --line: #27272a; --text: #fff; --muted: #a3a3ab; --red: #e5090f; --red-text: #ff4d52; color-scheme: dark; }
+:root { --paper: #f2f0ea; --plate: #faf9f5; --ink: #121110; --muted: #5b564d; --red: #d8161d; color-scheme: light; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, sans-serif; overflow-x: hidden; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, sans-serif; overflow-x: hidden; }
 ::selection { background: #f6bcc2; color: #23060a; }
-#space { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.35) 40%, #000 90%); }
 .splash { position: fixed; inset: 0; z-index: 100; width: 100vw; height: 100vh; }
 #veil { display: none; }
-.motion #veil { display: block; position: fixed; inset: 0; z-index: 99; background: #f2f0ea; animation: lift 0s 1.6s forwards; }
+.motion #veil { display: block; position: fixed; inset: 0; z-index: 99; background: var(--paper); animation: lift 0s 1.6s forwards; }
 @keyframes lift { to { visibility: hidden; } }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 h1, h2, h3, .brand { font-family: Bahnschrift, "Segoe UI", system-ui, sans-serif; }
-#lang { font-family: "Segoe UI", system-ui, sans-serif; }
-h1 { font-size: clamp(40px, 6.4vw, 76px); line-height: 1.02; font-weight: 700; max-width: 13ch; }
+h1 { font-size: clamp(42px, 6vw, 74px); line-height: 1.02; font-weight: 700; max-width: 13ch; }
 h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; margin-bottom: 12px; }
-p { max-width: 66ch; }
+p { max-width: 62ch; }
 .muted { color: var(--muted); }
 .wrap { width: min(1140px, 100% - 40px); margin-inline: auto; }
-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; text-decoration: none; }
-.brand img { width: 30px; height: 30px; transition: rotate 0.4s; }
-.brand:hover img { rotate: -10deg; }
+.rule { display: block; width: 100%; height: 12px; overflow: visible; }
+.rule path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0 10px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 700; text-decoration: none; }
+.brand img { width: 30px; height: 30px; }
 nav { display: flex; align-items: center; gap: 24px; }
-nav a { position: relative; text-decoration: none; color: var(--muted); transition: color 0.15s; }
-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -3px; height: 2px; background: var(--red); transition: right 0.25s; }
-nav a:hover { color: var(--text); }
+nav a { position: relative; text-decoration: none; font-weight: 600; }
+nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -3px; height: 3px; background: var(--red); transition: right 0.2s; }
 nav a:hover::after { right: 0; }
-#lang { position: relative; }
-#lang button { display: flex; align-items: center; gap: 9px; min-width: 142px; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.2s; }
+#lang { position: relative; font-family: "Segoe UI", system-ui, sans-serif; }
+#lang button { display: flex; align-items: center; gap: 9px; min-width: 142px; font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 3px; padding: 5px 11px; cursor: pointer; transition: box-shadow 0.15s, translate 0.15s; }
 #lang button span { flex: 1; text-align: left; }
-#lang button:hover, #lang.open button { border-color: var(--red); box-shadow: 0 0 18px rgb(229 9 15 / 0.35); }
-#lang .chevron { transition: rotate 0.25s; }
+#lang button:hover, #lang.open button { box-shadow: 4px 4px 0 var(--ink); translate: -2px -2px; }
+#lang .chevron { transition: rotate 0.2s; }
 #lang.open .chevron { rotate: 180deg; }
-#lang ul { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 190px; list-style: none; padding: 6px; background: #121215; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 20px 50px rgb(0 0 0 / 0.7); opacity: 0; visibility: hidden; translate: 0 -8px; transition: opacity 0.18s, translate 0.18s, visibility 0.18s; }
+#lang ul { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 190px; list-style: none; padding: 5px; background: var(--plate); border: 2px solid var(--ink); border-radius: 3px; box-shadow: 6px 6px 0 var(--ink); opacity: 0; visibility: hidden; translate: 0 -6px; transition: opacity 0.15s, translate 0.15s, visibility 0.15s; }
 #lang.open ul { opacity: 1; visibility: visible; translate: 0 0; }
-#lang li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 8px; cursor: pointer; color: var(--muted); transition: background 0.15s, color 0.15s; }
-#lang .flag { width: 24px; height: 16px; border-radius: 3px; flex: none; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18); transition: scale 0.2s; }
+#lang li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; cursor: pointer; }
+#lang .flag { width: 24px; height: 16px; flex: none; outline: 1px solid var(--ink); }
 #lang .current { display: flex; }
-#lang li:hover .flag { scale: 1.15; }
 #lang li span { flex: 1; }
-#lang li:hover, #lang li:focus-visible { background: #1d1d22; color: var(--text); outline: none; }
-#lang li[aria-selected="true"] { color: var(--text); box-shadow: inset 3px 0 0 var(--red); background: rgb(229 9 15 / 0.14); }
-#lang li[aria-selected="true"]::after { content: "✓"; color: var(--red-text); font-weight: 700; }
-.hero { padding: 76px 0 48px; display: grid; gap: 22px; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 6px; }
-.button { display: inline-block; border: 1px solid var(--line); border-radius: 8px; padding: 12px 24px; text-decoration: none; font-weight: 600; background: var(--bg); transition: border-color 0.15s, box-shadow 0.2s, translate 0.2s; }
-.button:hover { border-color: var(--text); translate: 0 -2px; }
-.button:active { translate: 0 0; }
-.button.primary { background: var(--red); border-color: var(--red); }
-.button.primary:hover { box-shadow: 0 10px 34px rgb(229 9 15 / 0.5); }
-.shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s, border-color 0.35s; }
-.shot:hover { translate: 0 -6px; border-color: #55555d; box-shadow: 0 30px 80px rgb(229 9 15 / 0.2); }
-.hero .shot { box-shadow: 0 30px 100px rgb(229 9 15 / 0.22); margin-top: 14px; }
-section { padding: 84px 0; border-top: 1px solid var(--line); }
-.two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 44px; align-items: center; }
-.two + .two, .two + .gallery { margin-top: 56px; }
-.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; margin-top: 32px; }
-figcaption { margin-top: 12px; color: var(--muted); }
-figcaption strong { color: var(--text); display: block; }
-.log { font: 13.5px/1.9 "Cascadia Mono", Consolas, monospace; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 8px; background: var(--panel); padding: 18px 20px; overflow-x: auto; white-space: pre; }
+#lang li:hover, #lang li:focus-visible { background: #e9e5da; outline: none; }
+#lang li[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+#lang li[aria-selected="true"]::after { content: "✓"; font-weight: 700; }
+.hero { padding: 54px 0 70px; display: grid; gap: 46px; }
+.lead { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 36px; align-items: center; }
+.words { display: grid; gap: 22px; }
+#art { display: block; width: 100%; aspect-ratio: 840 / 540; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 4px; }
+.button { display: inline-block; border: 2px solid var(--ink); border-radius: 3px; padding: 11px 22px; text-decoration: none; font-weight: 700; transition: box-shadow 0.15s, translate 0.15s; }
+.button:hover { box-shadow: 5px 5px 0 var(--ink); translate: -3px -3px; }
+.button:active { box-shadow: none; translate: 0 0; }
+.button.primary { background: var(--red); color: #fff; }
+.shot { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 3px; box-shadow: 9px 9px 0 var(--ink); transition: box-shadow 0.2s, translate 0.2s; }
+.shot:hover { box-shadow: 13px 13px 0 var(--ink); translate: -4px -4px; }
+.hero > .shot { box-shadow: 12px 12px 0 var(--red); }
+.hero > .shot:hover { box-shadow: 16px 16px 0 var(--red); }
+section { padding: 0 0 84px; }
+section > .rule { margin-bottom: 66px; }
+.two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; align-items: center; }
+.two + .two, .two + .gallery { margin-top: 64px; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 36px; }
+figcaption { margin-top: 22px; color: var(--muted); }
+figcaption strong { color: var(--ink); display: block; font-size: 18px; }
+.log { font: 13.5px/1.9 "Courier New", Consolas, monospace; border: 2px solid var(--ink); border-radius: 3px; background: var(--plate); box-shadow: 9px 9px 0 var(--ink); padding: 18px 20px; overflow-x: auto; white-space: pre; }
 .log span { display: block; min-height: 1.9em; }
-.log b { color: var(--red-text); font-weight: 600; }
+.log b { color: var(--red); }
 .log i { color: var(--muted); font-style: normal; }
-.counts { display: flex; flex-wrap: wrap; gap: 44px; margin-top: 28px; }
-.counts strong { display: block; font: 700 46px/1.1 Bahnschrift, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
-.counts span { color: var(--muted); }
-dl { display: grid; gap: 16px; }
-dt { font-weight: 600; }
+.counts { display: flex; flex-wrap: wrap; gap: 52px; margin-top: 30px; }
+.counts strong { display: block; color: var(--red); font: 700 58px/1.05 Bahnschrift, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+.counts span { font-weight: 600; }
+dl { display: grid; gap: 18px; }
+dt { font-weight: 700; }
 dd { color: var(--muted); }
-footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
-.motion .reveal { opacity: 0; translate: 0 34px; transition: opacity 0.7s, translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+footer { padding: 0 0 48px; color: var(--muted); font-size: 14px; }
+footer > .rule { margin-bottom: 22px; }
+html body #star .head svg { filter: none; }
+html body #star .head path { fill: var(--red); stroke: var(--paper); stroke-width: 2.5; }
+html body #star .head path + path { display: none; }
+.motion .reveal { opacity: 0; translate: 0 22px; transition: opacity 0.5s, translate 0.5s ease-out; }
 .motion .reveal.in { opacity: 1; translate: 0 0; }
-.motion .log span { opacity: 0; translate: -10px 0; transition: opacity 0.3s, translate 0.3s; }
-.motion .log.in span { opacity: 1; translate: 0 0; }
-.motion .hero > * { animation: arrive 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.motion .hero > :nth-child(1) { animation-delay: 2.15s; }
-.motion .hero > :nth-child(2) { animation-delay: 2.1s; }
-.motion .hero > :nth-child(3) { animation-delay: 2.2s; }
-.motion .hero > :nth-child(4) { animation-delay: 2.35s; }
-@keyframes arrive { from { opacity: 0; translate: 0 28px; } }
-@media (max-width: 860px) { .two, .gallery { grid-template-columns: minmax(0, 1fr); } nav a { display: none; } .hero { padding-top: 44px; } }
+.motion .log span { opacity: 0; transition: opacity 0.05s; }
+.motion .log.in span { opacity: 1; }
+.motion .hero > *, .motion .words > * { animation: arrive 0.5s ease-out both; animation-delay: 2.2s; }
+.motion .lead { animation: none; }
+@keyframes arrive { from { opacity: 0; translate: 0 16px; } }
+@media (max-width: 860px) { .two, .gallery, .lead { grid-template-columns: minmax(0, 1fr); } nav a { display: none; } .hero { padding-top: 30px; } }
 </style>
 </head>
 <body>
 <div id="veil"></div>
-<canvas id="space" aria-hidden="true"></canvas>
 <div class="wrap">
   <header>
     <a class="brand" href="./"><img src="img/logo.png" alt="">alsoRE</a>
@@ -121,9 +123,12 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
       </div>
     </nav>
   </header>
+  <svg class="rule" aria-hidden="true"><path/></svg>
 
   <main>
     <div class="hero">
+      <div class="lead">
+      <div class="words">
       <h1 data-en="Reverse engineering without the chores." data-de="Reverse Engineering ohne Kleinkram." data-ru="Реверс-инжиниринг без рутины.">Reverse engineering, angarya olmadan.</h1>
       <p class="muted" data-en="alsoRE puts the whole bench in one app: install your tools and their plugins, look into a file, run it in a sandbox when you need to, and wire your coding agents and local models to the same setup." data-de="alsoRE bringt die ganze Werkbank in eine App: Werkzeuge und Plugins installieren, in eine Datei hineinsehen, sie bei Bedarf in der Sandbox ausführen und Coding-Agenten und lokale Modelle an dieselbe Umgebung anschließen." data-ru="alsoRE собирает всё рабочее место в одном приложении: установите инструменты и плагины, загляните внутрь файла, при необходимости запустите его в песочнице и подключите агентов и локальные модели к той же среде.">alsoRE bütün masayı tek uygulamada toplar: araçlarını ve eklentilerini kur, dosyanın içine bak, gerekirse Sandbox'ta çalıştır, kod agentlarını ve yerel modellerini aynı düzene bağla.</p>
       <div class="actions">
@@ -131,10 +136,14 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
         <a class="button" href="https://github.com/papiniz/alsoRE" data-en="Source code" data-de="Quellcode" data-ru="Исходный код">Kaynak kodu</a>
         <span class="muted">Windows 10 / 11, x64</span>
       </div>
+      </div>
+      <canvas id="art" aria-hidden="true"></canvas>
+      </div>
       <img class="shot" src="img/store.png" width="1600" height="1040" alt="alsoRE uygulama mağazası">
     </div>
 
     <section id="araclar">
+      <svg class="rule" aria-hidden="true"><path/></svg>
       <div class="reveal">
         <h2 data-en="Your toolbox, installed" data-de="Dein Werkzeugkasten, installiert" data-ru="Ваш набор инструментов, уже установленный">Alet çantan, kurulu</h2>
         <p class="muted" data-en="Disassemblers, debuggers, compilers and languages installed with winget, and the plugins that belong to them. Starter kits set up a whole field at once." data-de="Disassembler, Debugger, Compiler und Sprachen werden mit winget installiert, samt den passenden Plugins. Starterpakete richten ein ganzes Gebiet auf einmal ein." data-ru="Дизассемблеры, отладчики, компиляторы и языки ставятся через winget вместе с плагинами к ним. Стартовые наборы разворачивают целое направление за раз.">Disassembler'lar, debugger'lar, derleyiciler ve diller winget ile; onlara ait eklentilerle birlikte kurulur. Hazır kitler bir alanın tamamını tek seferde hazırlar.</p>
@@ -148,6 +157,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
     </section>
 
     <section id="analiz">
+      <svg class="rule" aria-hidden="true"><path/></svg>
       <div class="two reveal">
         <div>
           <h2 data-en="Read the file first" data-de="Erst die Datei lesen" data-ru="Сначала прочитайте файл">Önce dosyayı oku</h2>
@@ -175,6 +185,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
     </section>
 
     <section id="agentlar">
+      <svg class="rule" aria-hidden="true"><path/></svg>
       <div class="reveal">
         <h2 data-en="Agents and models" data-de="Agenten und Modelle" data-ru="Агенты и модели">Agentlar ve modeller</h2>
         <p class="muted" data-en="MCP servers, skills and slash commands for Claude Code, Codex, OpenCode and Antigravity, one place for their memory and quota, and local GGUF models from Hugging Face." data-de="MCP-Server, Skills und Slash-Befehle für Claude Code, Codex, OpenCode und Antigravity, Speicher und Kontingent an einem Ort und lokale GGUF-Modelle von Hugging Face." data-ru="MCP-серверы, скиллы и слэш-команды для Claude Code, Codex, OpenCode и Antigravity, их память и квоты в одном месте и локальные GGUF-модели с Hugging Face.">Claude Code, Codex, OpenCode ve Antigravity için MCP sunucuları, skiller ve slash komutları; hafıza ve kotaları tek yerde; Hugging Face'ten yerel GGUF modelleri.</p>
@@ -192,6 +203,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
     </section>
 
     <section id="indir">
+      <svg class="rule" aria-hidden="true"><path/></svg>
       <div class="two reveal">
         <div>
           <h2 data-en="Download" data-de="Herunterladen" data-ru="Скачать">İndir</h2>
@@ -210,11 +222,34 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
   </main>
 
   <footer>
+    <svg class="rule" aria-hidden="true"><path/></svg>
     <span data-en="Free for noncommercial use under the PolyForm Noncommercial License. Analyse only software you are allowed to analyse. Screenshots use sample data." data-de="Für nichtkommerzielle Nutzung frei unter der PolyForm Noncommercial License. Analysiere nur Software, die du analysieren darfst. Die Screenshots zeigen Beispieldaten." data-ru="Бесплатно для некоммерческого использования по лицензии PolyForm Noncommercial. Анализируйте только те программы, которые вам разрешено анализировать. На снимках экрана примерные данные.">PolyForm Noncommercial lisansıyla ticari olmayan kullanım serbesttir. Yalnızca incelemeye yetkili olduğun yazılımlarda kullan. Ekran görüntülerinde örnek veri kullanılmıştır.</span>
   </footer>
 </div>
-<script src="space.js"></script>
 <script src="lang.js"></script>
+<script>
+  const rules = [...document.querySelectorAll(".rule")];
+  const draw = () => {
+    for (const rule of rules) {
+      const width = rule.clientWidth;
+      rule.setAttribute("viewBox", `0 0 ${width} 12`);
+      let d = "M0 6";
+      for (let x = 24; x < width; x += 24) d += ` L${x} ${6 + (Math.random() - 0.5) * 3.4}`;
+      rule.firstElementChild.setAttribute("d", `${d} L${width} 6`);
+    }
+  };
+  draw();
+  addEventListener("resize", draw);
+
+  const tile = document.createElement("canvas");
+  tile.width = tile.height = 220;
+  const grain = tile.getContext("2d");
+  for (let i = 0; i < 2600; i++) {
+    grain.fillStyle = Math.random() > 0.5 ? "rgba(70,60,45,0.09)" : "rgba(255,255,255,0.5)";
+    grain.fillRect(Math.random() * 220, Math.random() * 220, 1.2, 1.2);
+  }
+  document.body.style.backgroundImage = `url(${tile.toDataURL()})`;
+</script>
 <script>
   const count = (node) => {
     const target = Number(node.dataset.count);
@@ -233,7 +268,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
         seen.unobserve(entry.target);
         entry.target.classList.add("in");
         entry.target.querySelectorAll("[data-count]").forEach(count);
-        entry.target.querySelectorAll(".log span").forEach((line, i) => (line.style.transitionDelay = `${300 + i * 160}ms`));
+        entry.target.querySelectorAll(".log span").forEach((line, i) => (line.style.transitionDelay = `${250 + i * 130}ms`));
         entry.target.querySelector(".log")?.classList.add("in");
       }
     }, { threshold: 0.2 });
@@ -241,7 +276,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
   }
 </script>
 <script type="module">
-  import { playSplash } from "./splash.js";
+  import { playSplash, scene } from "./splash.js";
   import { startStar } from "./star.js";
   if (document.documentElement.classList.contains("motion")) {
     const canvas = document.createElement("canvas");
@@ -255,6 +290,28 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
   }
   document.getElementById("veil").remove();
   startStar();
+
+  const art = document.getElementById("art");
+  const pencil = art.getContext("2d");
+  const moving = document.documentElement.classList.contains("motion");
+  let visible = true;
+  let drawn = "";
+  new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(art);
+  const animate = (now) => {
+    const t = moving ? (now % 5200) - 2300 : 300;
+    const width = Math.round(art.clientWidth * Math.min(devicePixelRatio || 1, 2));
+    const key = `${Math.floor(t / 90)}/${width}`;
+    if (visible && width && key !== drawn) {
+      drawn = key;
+      const scale = width / 840;
+      art.width = width;
+      art.height = Math.round(540 * scale);
+      pencil.setTransform(scale, 0, 0, scale, -420 * scale, -195 * scale);
+      scene(pencil, t, true);
+    }
+    requestAnimationFrame(animate);
+  };
+  requestAnimationFrame(animate);
 </script>
 </body>
 </html>

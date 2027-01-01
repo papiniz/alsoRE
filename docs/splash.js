@@ -72,10 +72,10 @@ function curve(a, b, c, count = 16) {
   });
 }
 
-function scene(ctx, t) {
+export function scene(ctx, t, loop = false) {
   const draw = pen(ctx, Math.floor(t / 90));
   const bite = clamp((t - BITE) / 200);
-  const pull = Math.sin(bite * Math.PI * 0.5);
+  const pull = Math.sin(bite * Math.PI * 0.5) * (loop ? 1 - clamp((t - 1700) / 500) : 1);
 
   draw.fill(RED, ring(760, 430, 214, 214, 44).slice(0, -1), 1, 3.2);
 
@@ -132,7 +132,7 @@ function scene(ctx, t) {
   }
 
   const leap = clamp((t - BITE - 70) / 430);
-  if (leap > 0) {
+  if (leap > 0 && !(loop && leap >= 1)) {
     ctx.save();
     ctx.translate(1134 + leap * 104, 650 - Math.sin(leap * Math.PI * 0.9) * 170);
     ctx.rotate(-1.05 + leap * 1.9);
