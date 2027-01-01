@@ -23,25 +23,22 @@ jobs:
       - run: pnpm test
       - run: pnpm sidecar --release
       - run: cargo test --release -p re-core -p compact-mcp -p alsore-agent
-      - uses: tauri-apps/tauri-action@v1
+      - name: Build the app
+        shell: pwsh
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-        with:
-          tagName: ${{ github.ref_name }}
-          releaseName: alsoRE ${{ github.ref_name }}
-          releaseBody: "Download alsoRE-Setup.exe. It is built by GitHub from this tag and is not code signed, so Windows SmartScreen may warn."
-          releaseDraft: false
-          args: ${{ env.SIGNED == 'true' && '--config src-tauri/tauri.release.conf.json' || '' }}
+        run: |
+          if ($env:SIGNED -eq 'true') { pnpm tauri build --config src-tauri/tauri.release.conf.json } else { pnpm tauri build }
+          exit $LASTEXITCODE
       - run: node scripts/build-setup.mjs
-      - name: Upload the setup window
+      - name: Publish the release
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $setup = (Get-ChildItem target/release/bundle/alsoRE-Setup_*.exe)[0]
-          Copy-Item $setup target/release/bundle/alsoRE-Setup.exe
-          $hash = (Get-FileHash target/release/bundle/alsoRE-Setup.exe -Algorithm SHA256).Hash.ToLower()
-          "$hash  alsoRE-Setup.exe" | Set-Content target/release/bundle/SHA256SUMS.txt
-          gh release upload ${{ github.ref_name }} $setup.FullName target/release/bundle/alsoRE-Setup.exe target/release/bundle/SHA256SUMS.txt --clobber
+          $ErrorActionPreference = 'Stop'
+          & ./scripts/release-files.ps1 -Tag $env:GITHUB_REF_NAME -Repo $env:GITHUB_REPOSITORY
+          $files = Get-ChildItem target/release/publish | ForEach-Object FullName
+          gh release create $env:GITHUB_REF_NAME $files --repo $env:GITHUB_REPOSITORY --title "alsoRE $env:GITHUB_REF_NAME" --notes "Download alsoRE-Setup.exe. It is built by GitHub from this tag and is not code signed, so Windows SmartScreen may warn."
+          exit $LASTEXITCODE
