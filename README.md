@@ -1,68 +1,139 @@
 # alsoRE
 
-**Reverse engineering, angarya olmadan.** Araçlarını ve eklentilerini kurar, dosyanın içine bakar, gerekirse Windows
-Sandbox'ta çalıştırıp ne yaptığını raporlar, kod agentlarını ve yerel modellerini aynı düzene bağlar.
+**Reverse engineering without the chores.** Install your tools and their plugins, look into a file, run it in Windows
+Sandbox when you need to, and connect your coding agents and local models to the same setup.
 
-[İndir (Windows)](https://github.com/papiniz/alsoRE/releases/latest/download/alsoRE-Setup.exe) ·
-[Web sitesi](https://papiniz.github.io/alsoRE/) ·
-[English](README.en.md)
+[Download for Windows](https://github.com/papiniz/alsoRE/releases/latest/download/alsoRE-Setup.exe) ·
+[Website](https://papiniz.github.io/alsoRE/)
 
-![Uygulama mağazası](docs/img/store.png)
+![App store](docs/img/store.png)
 
-## Neler var
+## What's inside
 
-- **Mağaza:** winget ile kurulan 1400'den fazla araç, dil ve derleyici; x64dbg, IDA, Ghidra gibi araçlar için 1300'den
-  fazla eklenti; hazır kitler.
-- **Dosya inceleme:** özetler, bölümler, entropi, import'lar, dizgeler, packer ipuçları, VirusTotal; tek tıkla IDA,
-  Ghidra ya da x64dbg.
-- **Sandbox analizi:** süreçler, komutlar, dosya ve kayıt defteri değişiklikleri, ağa gönderilen veri.
-- **Agentlar:** Claude Code, Codex, OpenCode ve Antigravity için MCP sunucuları, 1600'den fazla skill, slash komutları,
-  hafıza, kota ve IDE paneli.
-- **Modeller:** Hugging Face'ten GGUF modelleri ve yerel sohbet.
+- **Store:** more than 1,400 tools, languages and compilers installed with winget, more than 1,300 plugins for tools
+  such as x64dbg, IDA and Ghidra, and starter kits.
+- **File triage:** hashes, sections, entropy, imports, strings, packer hints and VirusTotal; one click opens the file
+  in IDA, Ghidra or x64dbg.
+- **Sandbox analysis:** processes, commands, file and registry changes, and what was sent to the network.
+- **Agents:** MCP servers, more than 1,600 skills, slash commands, memory, quota tracking and an IDE panel for
+  Claude Code, Codex, OpenCode and Antigravity.
+- **Models:** GGUF models from Hugging Face and a local chat.
 
-Arayüz Türkçe, İngilizce, Almanca ve Rusça.
+The interface is available in Turkish, English, German and Russian.
 
-| Dosya inceleme | MCP ve skiller |
+| File triage | MCP servers and skills |
 |---|---|
-| ![Dosya inceleme](docs/img/triage.png) | ![MCP ve skill havuzu](docs/img/pool.png) |
-| **Yerel modeller** | **Süreç ağacı** |
-| ![Modeller](docs/img/models.png) | ![Süreç ağacı](docs/img/processes.png) |
+| ![File triage](docs/img/triage.png) | ![MCP and skill pool](docs/img/pool.png) |
+| **Local models** | **Process tree** |
+| ![Models](docs/img/models.png) | ![Process tree](docs/img/processes.png) |
 
-## Sandbox analizi
+## Watched runs in Windows Sandbox
 
-**Sandbox'ta analiz et** dosyayı taze bir Windows Sandbox içinde çalıştırır ve canlı rapor çıkarır. Önemliler sekmesi
-kalıcılık, veri gönderme, gizlenmiş komut, bırakılan program gibi bulguları MITRE ATT&CK koduyla gösterir. Varsayılan
-mod sahte internettir: Sandbox'ın ağ kartı yoktur ve hiçbir şey dışarı çıkmaz.
+**Analyze in Sandbox** copies the file and a monitor into a fresh Windows Sandbox and builds a report while the file
+runs. The *Important* view lists findings such as persistence, data sent, hidden commands and dropped programs, with
+MITRE ATT&CK codes. The other views show processes and command lines, PowerShell scripts, file and registry changes,
+connections, and what was sent to the network. Dropped files are kept in `dropped.zip` (password `infected`).
 
-| Önemliler | Ağ |
+| Important findings | Network |
 |---|---|
-| ![Davranış raporu](docs/img/report.png) | ![Ağ sekmesi](docs/img/network.png) |
+| ![Behaviour report](docs/img/report.png) | ![Network view](docs/img/network.png) |
 
-Ekran görüntülerinde örnek veri kullanılmıştır.
+Screenshots show the Turkish interface with sample data.
 
-## Bilmen gerekenler
+## Things to know
 
-- İzlemeli analiz için Windows Sandbox özelliği açık bir Windows Pro, Enterprise veya Education gerekir.
-- Örnek izleyiciyle aynı yetkide çalışır ve onu bozabilir. Boş rapor dosyanın temiz olduğunu göstermez.
-- Sanal makine izlerinin bir kısmı gizlenir; işlemci, WMI donanım bilgisi ve Sandbox kullanıcı adı gizlenemez.
-- "Gerçek internet" modunda dosya senin IP adresinle dışarı çıkabilir ve HTTPS içeriği çözülmez.
-- Kurulum dosyasında henüz kod imzası yok; Windows SmartScreen uyarabilir.
-- Yalnızca incelemeye yetkili olduğun yazılımlarda kullan.
+- Watched runs need Windows Pro, Enterprise or Education with the Windows Sandbox feature turned on.
+- The monitor uses Event Tracing for Windows and the Windows connection audit. It installs no driver of its own.
+- By default the sandbox has no network card: a loopback adapter answers DNS, HTTP and HTTPS inside it, and nothing
+  leaves.
+- With the real internet the file can reach other computers from your address, and HTTPS is not decrypted.
+- Hiding the virtual machine changes registry names, computer name, MAC address and user files. The processor, WMI
+  hardware data and the `WDAGUtilityAccount` user name still give it away.
+- The sample runs with the same rights as the monitor and can tamper with it, so an empty report proves nothing.
+- The setup file is not code signed yet, so Windows SmartScreen may warn.
+- Use it only on software you are allowed to analyse.
 
-## Lisans
+## Build
 
-[PolyForm Noncommercial 1.0.0](LICENSE.md). Kişisel, eğitim ve araştırma kullanımı serbesttir; ticari kullanım ve satış
-izne bağlıdır. Katalogdaki üçüncü taraf araçlar, eklentiler ve skiller kendi lisanslarıyla gelir.
-
-## Derleme
-
-Rust (MSVC), Node 24, pnpm ve WebView2 gerekir.
+Needs Rust (MSVC), Node 24, pnpm and the WebView2 runtime.
 
 ```powershell
 pnpm install
 ```
 ```powershell
-pnpm setup
+pnpm tauri dev
+```
+```powershell
+pnpm tauri build
 ```
 
-Ayrıntılar [README.en.md](README.en.md) dosyasında.
+The installer is written to `target/release/bundle/nsis/`.
+
+`pnpm setup` also builds `target/release/bundle/alsoRE-Setup_<version>_x64.exe`: the setup window in
+`installer/`, which carries that installer and runs it silently. Give this one to people; the updater keeps
+using the plain installer.
+
+If bundling fails with a missing NSIS stub, another `makensis` on PATH (for example MSYS2's) is being used.
+Remove it from PATH for the build.
+
+## Test
+
+```powershell
+pnpm test
+```
+```powershell
+cargo test -p re-core -p compact-mcp -p alsore-agent -p alsore-setup
+```
+
+To try installs and rules without touching real agent configs, set `RE_HOME` and `RE_DATA_DIR` to empty folders
+before starting the app.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/` | Interface (React). `pnpm dev` alone shows it in a browser with sample data |
+| `src-tauri/` | Desktop shell and commands |
+| `crates/core/` | Agent configs, installers, memory, quota, models, store, tool plugins, triage, kits, updates |
+| `crates/agent/` | The monitor that runs inside Windows Sandbox |
+| `crates/events/` | The log format the monitor and the app share |
+| `crates/compact-mcp/` | The gateway, and `ctl` commands used by the IDE panel |
+| `catalog/` | Applications, tool plugins, kits, MCP servers and the skill index |
+| `plugins/shared/` | Our skill and slash command sources (`pnpm plugins` builds standalone packages) |
+| `extensions/vscode/` | VSIX side panel for Antigravity IDE and VS Code |
+
+## Catalogs
+
+The catalogs are generated; edit the script or source list, then run it.
+
+| File | Command | Source |
+|---|---|---|
+| `catalog/apps.json` | `node scripts/build-apps.mjs` | `catalog/apps.src.txt` plus winget packages picked by tag |
+| `catalog/mcp.json` | `node scripts/build-mcp.mjs` | List in the script, versions from npm and PyPI |
+| `catalog/plugins.json` | `node scripts/build-plugins-catalog.mjs` | Hex-Rays, Binary Ninja, BApp Store, ImHex and x64dbg wiki indexes |
+| `catalog/skill-index.json` | `node scripts/index-skills.mjs <checkouts>` | Public repositories, see below |
+
+The skill index holds names and descriptions only. Files are downloaded from the pinned commit at install time.
+
+| Repository | License |
+|---|---|
+| mukul975/Anthropic-Cybersecurity-Skills | Apache-2.0 |
+| github/awesome-copilot | MIT |
+| wshobson/agents | MIT |
+| trailofbits/skills | CC-BY-SA-4.0 |
+| anthropics/skills | Apache-2.0 |
+| obra/superpowers | MIT |
+| ljagiello/ctf-skills | MIT |
+| SimoneAvogadro/android-reverse-engineering-skill | Apache-2.0 |
+
+## Releases
+
+Push a tag such as `v1.0.1` and GitHub Actions builds and publishes the release.
+
+The app's self update stays off until a signing key exists. To turn it on, run
+`./scripts/setup-updater.ps1 -Repo papiniz/alsoRE` and follow the two commands it prints.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md). Personal, educational and research use is free; commercial use and
+selling need permission. Third-party tools, plugins and skills listed in the catalogs keep their own licenses.
