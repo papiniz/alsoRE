@@ -1,0 +1,52 @@
+[
+  { "id": "triage", "kind": "command", "description": {
+    "tr": "Bir dosyanın ilk incelemesi: biçim, koruma, import, dikkat çeken dizgeler.",
+    "en": "First look at a file: format, protections, imports, notable strings.",
+    "de": "Erster Blick auf eine Datei: Format, Schutz, Importe, auffällige Strings.",
+    "ru": "Первый осмотр файла: формат, защиты, импорт, заметные строки." } },
+  { "id": "analyze-func", "kind": "command", "description": {
+    "tr": "Tek bir fonksiyonu açıklar, adlandırır ve tiplerini çıkarır.",
+    "en": "Explains one function, names it and recovers its types.",
+    "de": "Erklärt eine Funktion, benennt sie und ermittelt ihre Typen.",
+    "ru": "Разбирает одну функцию, даёт ей имя и восстанавливает типы." } },
+  { "id": "strings", "kind": "command", "description": {
+    "tr": "Dizgeleri gruplar ve kullanan koda bağlar.",
+    "en": "Groups strings and links them to the code that uses them.",
+    "de": "Gruppiert Strings und verknüpft sie mit dem nutzenden Code.",
+    "ru": "Группирует строки и связывает их с кодом, который их использует." } },
+  { "id": "unpack-check", "kind": "command", "description": {
+    "tr": "Paketlenmiş veya karıştırılmış olup olmadığını kanıtlarla değerlendirir.",
+    "en": "Judges, with evidence, whether a file is packed or obfuscated.",
+    "de": "Beurteilt mit Belegen, ob eine Datei gepackt oder verschleiert ist.",
+    "ru": "Проверяет по признакам, упакован или обфусцирован ли файл." } },
+  { "id": "rename-pass", "kind": "command", "description": {
+    "tr": "Anlamsız adları kanıta dayalı olarak toplu yeniden adlandırır.",
+    "en": "Renames placeholder symbols in bulk, based on evidence.",
+    "de": "Benennt Platzhalternamen anhand von Belegen gesammelt um.",
+    "ru": "Массово переименовывает безымянные символы на основе фактов." } },
+  { "id": "re-report", "kind": "command", "description": {
+    "tr": "Bulguları kanıtlarıyla birlikte rapora döker.",
+    "en": "Writes up findings with the evidence behind them.",
+    "de": "Fasst Erkenntnisse mit ihren Belegen in einem Bericht zusammen.",
+    "ru": "Оформляет выводы в отчёт вместе с доказательствами." } },
+  { "id": "dotnet-re", "kind": "skill", "description": {
+    "tr": ".NET derlemeleri için çalışma yöntemi.",
+    "en": "A working method for .NET assemblies.",
+    "de": "Vorgehen für .NET-Assemblies.",
+    "ru": "Порядок работы со сборками .NET." } },
+  { "id": "apk-re", "kind": "skill", "description": {
+    "tr": "Android APK incelemesi: manifest, Java/Kotlin ve native kütüphaneler.",
+    "en": "Android APK review: manifest, Java/Kotlin and native libraries.",
+    "de": "Android-APK-Analyse: Manifest, Java/Kotlin und native Bibliotheken.",
+    "ru": "Разбор APK: манифест, Java/Kotlin и нативные библиотеки." } },
+  { "id": "firmware-re", "kind": "skill", "description": {
+    "tr": "Firmware ayıklama, mimari ve yükleme adresi bulma.",
+    "en": "Firmware extraction, architecture and load address discovery.",
+    "de": "Firmware entpacken, Architektur und Ladeadresse bestimmen.",
+    "ru": "Распаковка прошивки, определение архитектуры и адреса загрузки." } },
+  { "id": "crackme-solve", "kind": "skill", "description": {
+    "tr": "Crackme ve CTF ikilileri için adım adım yöntem.",
+    "en": "Step-by-step method for crackmes and CTF binaries.",
+    "de": "Schrittweises Vorgehen für Crackmes und CTF-Binaries.",
+    "ru": "Пошаговый метод для crackme и CTF-задач." } }
+]

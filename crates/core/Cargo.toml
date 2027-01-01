@@ -1,0 +1,27 @@
+[package]
+name = "re-core"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1.0.106"
+base64 = "0.23.1"
+chrono = "0.4.46"
+dirs = "7.0.0"
+futures-util = "0.3.34"
+goblin = "0.10.7"
+jsonc-parser = { version = "0.35.0", features = ["cst", "serde"] }
+keyring = { version = "3", features = ["windows-native"] }
+md-5 = "0.10"
+re-events = { path = "../events" }
+regex = "1.13.2"
+reqwest = { version = "0.13.6", features = ["json", "stream", "query", "multipart"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.158"
+sha1 = "0.10"
+sha2 = "0.10"
+sysinfo = "0.40.5"
+tokio = { version = "1.55.1", features = ["process", "io-util", "time", "fs", "rt", "macros", "sync", "rt-multi-thread"] }
+toml_edit = "0.25.22"
+zip = "9.10.1"

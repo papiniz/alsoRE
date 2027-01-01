@@ -1,0 +1,25 @@
+{
+  "name": "alsore",
+  "displayName": "alsoRE",
+  "description": "Manage your coding agents for reverse engineering: plugins, MCP servers, skills, rules, memory and quota.",
+  "version": "1.0.0",
+  "publisher": "alsore",
+  "icon": "media/icon.png",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["AI", "Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [{ "id": "alsore", "title": "alsoRE", "icon": "media/activity.svg" }]
+    },
+    "views": {
+      "alsore": [{ "type": "webview", "id": "alsore.panel", "name": "alsoRE" }]
+    },
+    "commands": [
+      { "command": "alsore.open", "title": "%cmd.open%", "category": "alsoRE" },
+      { "command": "alsore.copyCommand", "title": "%cmd.copy%", "category": "alsoRE" }
+    ],
+    "mcpServerDefinitionProviders": [{ "id": "alsore.gateway", "label": "alsoRE gateway" }]
+  }
+}

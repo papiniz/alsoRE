@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-plugins/
+target/
+src-tauri/binaries/
+src-tauri/gen/
+installer/gen/
+.claude/
+src-tauri/resources/
+*.vsix
+*.key
+*.key.pub
+*.log
+.env

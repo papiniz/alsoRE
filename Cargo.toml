@@ -1,0 +1,7 @@
+[workspace]
+members = ["crates/core", "crates/events", "crates/agent", "crates/compact-mcp", "src-tauri", "installer"]
+resolver = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1

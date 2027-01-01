@@ -1,0 +1,17 @@
+[package]
+name = "alsore-agent"
+version = "1.0.0"
+edition = "2021"
+description = "Watches one program inside Windows Sandbox and records what it does."
+
+[dependencies]
+anyhow = "1.0.106"
+ferrisetw = "1.2.1"
+rcgen = { version = "0.14.12", default-features = false, features = ["ring", "pem", "crypto"] }
+rustls = { version = "0.23.49", default-features = false, features = ["ring", "std", "tls12"] }
+re-events = { path = "../events" }
+serde_json = "1.0.158"
+sha2 = "0.10"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+winreg = "0.55"
+zip = { version = "9.10.1", default-features = false, features = ["aes-crypto", "deflate"] }

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>alsoRE Setup</title>
+    <link rel="stylesheet" href="setup.css" />
+  </head>
+  <body>
+    <canvas id="space" aria-hidden="true"></canvas>
+    <canvas id="bytes"></canvas>
+    <header data-tauri-drag-region>
+      <span class="brand" data-tauri-drag-region><img src="logo.png" alt="" /> alsoRE <small id="version"></small></span>
+      <select id="lang" aria-label="Language">
+        <option value="tr">Türkçe</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="ru">Русский</option>
+      </select>
+      <button id="minimize" class="window" aria-label="Minimize">&#8211;</button>
+      <button id="close" class="window close" aria-label="Close">&#215;</button>
+    </header>
+
+    <main id="welcome" class="screen">
+      <h1 data-t="title"></h1>
+      <p class="lead" data-t="lead"></p>
+      <p class="notice" id="notice" hidden></p>
+      <label class="folder">
+        <span data-t="folder"></span>
+        <span class="path"><input id="dir" spellcheck="false" /><button id="browse" data-t="browse"></button></span>
+      </label>
+      <label class="check"><input type="checkbox" id="shortcut" checked /><span data-t="shortcut"></span></label>
+      <label class="check"><input type="checkbox" id="open" checked /><span data-t="openAfter"></span></label>
+      <button id="install" class="primary" data-t="install"></button>
+    </main>
+
+    <main id="progress" class="screen" hidden>
+      <h1 data-t="installing"></h1>
+      <p class="lead" data-t="wait"></p>
+      <div class="bar" role="progressbar"><i></i></div>
+      <p class="hex" id="hex" aria-hidden="true"></p>
+    </main>
+
+    <main id="done" class="screen" hidden>
+      <h1 data-t="done"></h1>
+      <p class="lead" data-t="doneLead"></p>
+      <button id="launch" class="primary" data-t="launch"></button>
+    </main>
+
+    <main id="failed" class="screen" hidden>
+      <h1 data-t="failed"></h1>
+      <p class="notice" id="error"></p>
+      <button id="retry" class="primary" data-t="retry"></button>
+      <button id="classic" data-t="classic"></button>
+    </main>
+    <script src="space.js"></script>
+    <script src="setup.js"></script>
+  </body>
+</html>

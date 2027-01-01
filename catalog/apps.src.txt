@@ -1,0 +1,470 @@
+# winget id | logo (GitHub account) | English | Turkish
+# Lines under [category] belong to it. `node scripts/build-apps.mjs` turns this into apps.json,
+# dropping ids the winget index does not know.
+
+[disasm]
+Rizin.Cutter|rizinorg|Graphical reverse engineering on Rizin|Rizin tabanlı grafik tersine mühendislik
+Rizin.Rizin|rizinorg|Command line reverse engineering framework|Komut satırı tersine mühendislik çatısı
+Vector35.BinaryNinja.Free|Vector35|Binary Ninja free edition|Binary Ninja ücretsiz sürümü
+Hex-Rays.IDA.Free|HexRaysSA|IDA Freeware, old release|IDA Freeware, eski sürüm
+skylot.jadx|skylot|Dex to Java decompiler|Dex'ten Java'ya decompiler
+dnSpyEx.dnSpy|dnSpyEx|.NET debugger and assembly editor|.NET debugger ve assembly düzenleyici
+icsharpcode.ILSpy|icsharpcode|Open source .NET decompiler|Açık kaynak .NET decompiler
+JetBrains.dotUltimate|JetBrains|JetBrains .NET tools including dotPeek|dotPeek dahil JetBrains .NET araçları
+JetBrains.dotPeek|JetBrains|Free .NET decompiler|Ücretsiz .NET decompiler
+java-decompiler.jd-gui|java-decompiler|Java class decompiler|Java sınıf decompiler'ı
+Konloch.Bytecode-Viewer|Konloch|Java and Android bytecode suite|Java ve Android bytecode takımı
+deathmarine.Luyten|deathmarine|Java decompiler GUI for Procyon|Procyon için Java decompiler arayüzü
+
+[debuggers]
+x64dbg.x64dbg|x64dbg|User mode debugger for Windows|Windows için kullanıcı modu debugger
+Microsoft.WinDbg|microsoft|Microsoft's kernel and user debugger|Microsoft'un çekirdek ve kullanıcı debugger'ı
+Microsoft.TimeTravelDebugging|microsoft|Record and replay execution traces|Çalışma izini kaydedip geri oynatma
+CheatEngine.CheatEngine|cheat-engine|Memory scanner and debugger|Bellek tarayıcı ve debugger
+Frida.Frida|frida|Dynamic instrumentation toolkit|Dinamik enstrümantasyon araç takımı
+hugsy.gef|hugsy|GDB enhanced features|GDB ek özellikleri
+MSYS2.MSYS2|msys2|GCC, GDB and Unix tools|GCC, GDB ve Unix araçları
+LLVM.LLDB|llvm|The LLVM debugger|LLVM debugger'ı
+
+[pe]
+horsicq.DIE-engine|horsicq|Identify packers and compilers|Paketleyici ve derleyici tanıma
+hasherezade.PE-bear|hasherezade|PE file viewer and editor|PE dosyası görüntüleyici ve düzenleyici
+hasherezade.PE-sieve|hasherezade|Find injected and patched code|Enjekte ve yamalanmış kodu bulma
+hasherezade.HollowsHunter|hasherezade|Scan all processes for implants|Tüm süreçlerde implant tarama
+Winitor.PEStudio|Winitor|Static triage of executables|Çalıştırılabilir dosyaların ön incelemesi
+NTCore.ExplorerSuite|NTCore|CFF Explorer and PE tools|CFF Explorer ve PE araçları
+NTCore.CFFExplorer|NTCore|PE editor|PE düzenleyici
+lucasg.Dependencies|lucasg|Modern Dependency Walker|Modern Dependency Walker
+AngusJohnson.ResourceHacker|AngusJohnson|View and edit resources|Kaynakları görüntüleme ve düzenleme
+Rufus.Rufus|pbatard|Create bootable media|Önyüklenebilir medya hazırlama
+upx.upx|upx|The UPX packer and unpacker|UPX paketleyici ve açıcı
+mandiant.capa|mandiant|Detect capabilities in binaries|İkili dosyalardaki yetenekleri bulma
+mandiant.floss|mandiant|Extract obfuscated strings|Gizlenmiş dizgeleri çıkarma
+VirusTotal.YARA|VirusTotal|Pattern matching for malware|Zararlı yazılım için desen eşleştirme
+VirusTotal.YARA-X|VirusTotal|YARA rewritten in Rust|Rust ile yeniden yazılmış YARA
+VirusTotal.vt-cli|VirusTotal|VirusTotal command line|VirusTotal komut satırı
+Microsoft.Sysinternals.Strings|microsoft|Print strings in binaries|İkili dosyalardaki dizgeler
+Microsoft.Sysinternals.Sigcheck|microsoft|Verify signatures and hashes|İmza ve özet doğrulama
+
+[hex]
+WerWolv.ImHex|WerWolv|Hex editor for reverse engineers|Tersine mühendisler için hex düzenleyici
+MHNexus.HxD|mh-nexus|Fast hex and disk editor|Hızlı hex ve disk düzenleyici
+SweetScape.010Editor|SweetScape|Hex editor with binary templates|İkili şablonlu hex düzenleyici
+X-Ways.WinHex|x-ways|Hex editor and forensics tool|Hex düzenleyici ve adli araç
+WinMerge.WinMerge|WinMerge|Compare files and folders|Dosya ve klasör karşılaştırma
+ScooterSoftware.BeyondCompare5|scootersoftware|File and binary comparison|Dosya ve ikili karşılaştırma
+Meld.Meld|GNOME|Visual diff and merge|Görsel fark ve birleştirme
+Kubernetes.kompose|kubernetes|Compose to Kubernetes|Compose'dan Kubernetes'e
+jqlang.jq|jqlang|Command line JSON processor|Komut satırı JSON işleyici
+
+[network]
+WiresharkFoundation.Wireshark|wireshark|Network protocol analyser|Ağ protokolü çözümleyici
+Insecure.Nmap|nmap|Network scanner|Ağ tarayıcı
+Insecure.Npcap|nmap|Packet capture driver|Paket yakalama sürücüsü
+PortSwigger.BurpSuite.Community|PortSwigger|Web security testing proxy|Web güvenlik testi proxy'si
+PortSwigger.BurpSuite.Professional|PortSwigger|Burp Suite Professional|Burp Suite Professional
+ZAP.ZAP|zaproxy|Open source web scanner|Açık kaynak web tarayıcı
+mitmproxy.mitmproxy|mitmproxy|Interactive HTTPS proxy|Etkileşimli HTTPS proxy
+Telerik.Fiddler.Classic|telerik|HTTP debugging proxy|HTTP hata ayıklama proxy'si
+Telerik.Fiddler.Everywhere|telerik|Web traffic inspector|Web trafiği inceleyici
+Progress.Fiddler.Classic|telerik|HTTP debugging proxy|HTTP hata ayıklama proxy'si
+HTTPToolKit.HTTPToolKit|httptoolkit|Intercept and inspect HTTP|HTTP yakalama ve inceleme
+Postman.Postman|postmanlabs|API client|API istemcisi
+Insomnia.Insomnia|Kong|API client|API istemcisi
+Bruno.Bruno|usebruno|Offline API client|Çevrimdışı API istemcisi
+PuTTY.PuTTY|github|SSH and telnet client|SSH ve telnet istemcisi
+WinSCP.WinSCP|winscp|SFTP and SCP client|SFTP ve SCP istemcisi
+Mobatek.MobaXterm|Mobatek|Terminal with SSH and X11|SSH ve X11'li terminal
+cURL.cURL|curl|Transfer data with URLs|URL ile veri aktarımı
+Cloudflare.Warp|cloudflare|Encrypted network tunnel|Şifreli ağ tüneli
+Cloudflare.cloudflared|cloudflare|Cloudflare tunnel client|Cloudflare tünel istemcisi
+OpenVPNTechnologies.OpenVPN|OpenVPN|VPN client|VPN istemcisi
+WireGuard.WireGuard|WireGuard|Modern VPN|Modern VPN
+Tailscale.Tailscale|tailscale|Private mesh network|Özel örgü ağ
+TorProject.TorBrowser|torproject|Anonymous browsing|Anonim gezinme
+Famatech.AdvancedIPScanner|famatech|LAN scanner|Yerel ağ tarayıcı
+angryziber.AngryIPScanner|angryip|IP and port scanner|IP ve port tarayıcı
+Nirsoft.WirelessNetView|nirsoft|List nearby wireless networks|Yakındaki kablosuz ağlar
+ngrok.ngrok|ngrok|Expose local services|Yerel servisleri dışarı açma
+
+[forensics]
+SleuthKit.Autopsy|sleuthkit|Digital forensics platform|Adli bilişim platformu
+VolatilityFoundation.Volatility3|volatilityfoundation|Memory forensics|Bellek adli analizi
+AccessData.FTKImager|github|Disk imaging|Disk imajı alma
+Microsoft.Sysinternals.Sysmon|microsoft|Log system activity|Sistem etkinliğini kaydetme
+Microsoft.Sysinternals.Autoruns|microsoft|Everything that starts automatically|Otomatik başlayan her şey
+Microsoft.Sysinternals.ProcessMonitor|microsoft|Watch file, registry and process events|Dosya, kayıt defteri ve süreç olayları
+Microsoft.Sysinternals.ProcessExplorer|microsoft|Detailed task manager|Ayrıntılı görev yöneticisi
+Microsoft.Sysinternals.TCPView|microsoft|Live connections per process|Süreç bazında canlı bağlantılar
+Microsoft.Sysinternals.ProcDump|microsoft|Capture process dumps|Süreç dökümü alma
+Microsoft.Sysinternals.Handle|microsoft|Open handles per process|Süreç bazında açık handle'lar
+Microsoft.Sysinternals.ListDLLs|microsoft|Loaded modules per process|Süreç bazında yüklü modüller
+Microsoft.Sysinternals.WinObj|microsoft|Object manager viewer|Nesne yöneticisi görüntüleyici
+Microsoft.Sysinternals.AccessChk|microsoft|Check effective permissions|Etkin izinleri denetleme
+Microsoft.Sysinternals.VMMap|microsoft|Process memory map|Süreç bellek haritası
+Microsoft.Sysinternals.RAMMap|microsoft|Physical memory usage|Fiziksel bellek kullanımı
+Microsoft.Sysinternals.PsTools|microsoft|Remote and local process tools|Uzak ve yerel süreç araçları
+Microsoft.Sysinternals.Suite|microsoft|All Sysinternals tools|Tüm Sysinternals araçları
+Microsoft.Sysinternals.BGInfo|microsoft|System info on the desktop|Masaüstünde sistem bilgisi
+Microsoft.Sysinternals.ZoomIt|microsoft|Screen zoom and annotation|Ekran yakınlaştırma ve işaretleme
+Microsoft.Sysinternals.LogonSessions|microsoft|List logon sessions|Oturum açmaları listeleme
+Microsoft.Sysinternals.Whois|microsoft|Domain lookup|Alan adı sorgulama
+Microsoft.PerfView|microsoft|Performance and ETW analysis|Performans ve ETW analizi
+TimKosse.FileZilla.Client|FileZilla|FTP client|FTP istemcisi
+
+[system]
+WinsiderSS.SystemInformer|winsiderss|Process and kernel object inspector|Süreç ve çekirdek nesnesi inceleyici
+File-New-Project.EarTrumpet|File-New-Project|Per app volume control|Uygulama bazında ses
+Microsoft.PowerToys|microsoft|Windows power user utilities|Windows güç araçları
+CPUID.CPU-Z|cpuid|Processor information|İşlemci bilgisi
+CPUID.HWMonitor|cpuid|Temperatures and voltages|Sıcaklık ve voltaj
+TechPowerUp.GPU-Z|techpowerup|Graphics card information|Ekran kartı bilgisi
+REALiX.HWiNFO|REALiX|Detailed hardware info|Ayrıntılı donanım bilgisi
+CrystalDewWorld.CrystalDiskInfo|hiyohiyo|Drive health|Disk sağlığı
+CrystalDewWorld.CrystalDiskMark|hiyohiyo|Drive benchmark|Disk hız testi
+WinDirStat.WinDirStat|windirstat|Disk usage map|Disk kullanım haritası
+voidtools.Everything|voidtools|Instant file search|Anında dosya arama
+AntibodySoftware.WizTree|github|Fast disk space analyser|Hızlı disk alanı analizi
+7zip.7zip|ip7z|File archiver|Arşivleyici
+RARLab.WinRAR|rarlab|RAR archiver|RAR arşivleyici
+PeaZip.PeaZip|giorgiotani|Archive manager|Arşiv yöneticisi
+Giorgiotani.Peazip|giorgiotani|Archive manager|Arşiv yöneticisi
+BleachBit.BleachBit|bleachbit|System cleaner|Sistem temizleyici
+Klocman.BulkCrapUninstaller|Klocman|Bulk uninstaller|Toplu kaldırıcı
+ShareX.ShareX|ShareX|Screenshots and recording|Ekran görüntüsü ve kayıt
+Flameshot.Flameshot|flameshot-org|Screenshot annotation|Ekran görüntüsü işaretleme
+Greenshot.Greenshot|greenshot|Screenshot tool|Ekran görüntüsü aracı
+OBSProject.OBSStudio|obsproject|Screen recording|Ekran kaydı
+VideoLAN.VLC|videolan|Media player|Medya oynatıcı
+Gyan.FFmpeg|FFmpeg|Audio and video toolkit|Ses ve video araç takımı
+ImageMagick.ImageMagick|ImageMagick|Image processing|Görüntü işleme
+GIMP.GIMP.3|GNOME|Image editor|Görüntü düzenleyici
+dotPDN.PaintDotNet|paintdotnet|Image editor|Görüntü düzenleyici
+Inkscape.Inkscape|inkscape|Vector graphics|Vektör grafik
+BlenderFoundation.Blender|blender|3D creation suite|3D üretim takımı
+Flow-Launcher.Flow-Launcher|Flow-Launcher|Quick launcher|Hızlı başlatıcı
+AutoHotkey.AutoHotkey|AutoHotkey|Automation scripting|Otomasyon betikleri
+Ditto.Ditto|sabrogden|Clipboard history|Pano geçmişi
+KeePassXCTeam.KeePassXC|keepassxreboot|Password manager|Parola yöneticisi
+Bitwarden.Bitwarden|bitwarden|Password manager|Parola yöneticisi
+IDRIX.VeraCrypt|veracrypt|Disk encryption|Disk şifreleme
+GnuPG.Gpg4win|gpg|OpenPGP for Windows|Windows için OpenPGP
+FiloSottile.age|FiloSottile|Simple file encryption|Basit dosya şifreleme
+ShiningLight.OpenSSL.Light|openssl|OpenSSL binaries|OpenSSL ikilileri
+
+[security]
+hashcat.hashcat|hashcat|Password recovery|Parola kurtarma
+OpenWall.JohnTheRipper|openwall|Password cracker|Parola kırıcı
+AquaSecurity.Trivy|aquasecurity|Vulnerability scanner|Zafiyet tarayıcı
+Anchore.Syft|anchore|Software bill of materials|Yazılım bileşen listesi
+Anchore.Grype|anchore|Scan images for vulnerabilities|İmajlarda zafiyet tarama
+Gitleaks.Gitleaks|gitleaks|Find secrets in repositories|Depolarda gizli anahtar bulma
+trufflesecurity.trufflehog|trufflesecurity|Find leaked credentials|Sızmış kimlik bilgisi bulma
+ProjectDiscovery.Nuclei|projectdiscovery|Template based scanner|Şablon tabanlı tarayıcı
+ProjectDiscovery.Subfinder|projectdiscovery|Subdomain discovery|Alt alan adı keşfi
+ProjectDiscovery.Httpx|projectdiscovery|HTTP probing|HTTP yoklama
+ffuf.ffuf|ffuf|Web fuzzer|Web fuzzer
+OWASP.Amass|owasp-amass|Attack surface mapping|Saldırı yüzeyi haritalama
+sqlmapproject.sqlmap|sqlmapproject|SQL injection testing|SQL enjeksiyon testi
+Malwarebytes.Malwarebytes|Malwarebytes|Malware removal|Zararlı yazılım temizleme
+Cisco.ClamAV|Cisco-Talos|Open source antivirus|Açık kaynak antivirüs
+Safing.Portmaster|safing|Per application firewall|Uygulama bazlı güvenlik duvarı
+Henry++.simplewall|henrypp|Firewall configurator|Güvenlik duvarı yapılandırıcı
+
+[vm]
+Oracle.VirtualBox|VirtualBox|Virtual machines|Sanal makineler
+VMware.WorkstationPro|vmware|VMware Workstation|VMware Workstation
+VMware.WorkstationPlayer|vmware|VMware Player|VMware Player
+SoftwareFreedomConservancy.QEMU|qemu|Machine emulator|Makine emülatörü
+qemu.qemu|qemu|Machine emulator|Makine emülatörü
+Docker.DockerDesktop|docker|Containers|Konteynerler
+RedHat.Podman|containers|Daemonless containers|Servissiz konteynerler
+RedHat.Podman-Desktop|containers|Podman GUI|Podman arayüzü
+Kubernetes.kubectl|kubernetes|Kubernetes command line|Kubernetes komut satırı
+Kubernetes.minikube|kubernetes|Local Kubernetes|Yerel Kubernetes
+Helm.Helm|helm|Kubernetes package manager|Kubernetes paket yöneticisi
+Derailed.k9s|derailed|Terminal Kubernetes UI|Terminalde Kubernetes arayüzü
+Hashicorp.Vagrant|hashicorp|Reproducible VMs|Tekrarlanabilir sanal makineler
+Hashicorp.Packer|hashicorp|Build machine images|Makine imajı üretme
+Hashicorp.Terraform|hashicorp|Infrastructure as code|Kod olarak altyapı
+Genymobile.scrcpy|Genymobile|Mirror and control Android|Android ekran yansıtma ve kontrol
+Google.PlatformTools|android|adb and fastboot|adb ve fastboot
+Google.AndroidStudio|android|Android IDE and emulator|Android IDE ve emülatör
+BlueStack.BlueStacks|github|Android emulator|Android emülatörü
+Nox.NoxPlayer|github|Android emulator|Android emülatörü
+
+[language]
+Python.Python.3.14|python|Python 3.14|Python 3.14
+Python.Python.3.13|python|Python 3.13|Python 3.13
+Python.Python.3.12|python|Python 3.12|Python 3.12
+Python.Python.3.11|python|Python 3.11|Python 3.11
+OpenJS.NodeJS.LTS|nodejs|Node.js long term support|Node.js uzun destekli sürüm
+OpenJS.NodeJS|nodejs|Node.js current|Node.js güncel sürüm
+Oven-sh.Bun|oven-sh|Fast JavaScript runtime|Hızlı JavaScript çalıştırıcı
+DenoLand.Deno|denoland|Secure JavaScript runtime|Güvenli JavaScript çalıştırıcı
+GoLang.Go|golang|The Go language|Go dili
+Rustlang.Rustup|rust-lang|Rust toolchain installer|Rust araç zinciri kurucusu
+Microsoft.DotNet.SDK.10|dotnet|.NET 10 SDK|.NET 10 SDK
+Microsoft.DotNet.SDK.9|dotnet|.NET 9 SDK|.NET 9 SDK
+Microsoft.DotNet.SDK.8|dotnet|.NET 8 SDK|.NET 8 SDK
+Microsoft.DotNet.Framework.DeveloperPack_4|dotnet|.NET Framework developer pack|.NET Framework geliştirici paketi
+EclipseAdoptium.Temurin.21.JDK|adoptium|Java 21 (Temurin)|Java 21 (Temurin)
+EclipseAdoptium.Temurin.25.JDK|adoptium|Java 25 (Temurin)|Java 25 (Temurin)
+EclipseAdoptium.Temurin.17.JDK|adoptium|Java 17 (Temurin)|Java 17 (Temurin)
+EclipseAdoptium.Temurin.8.JDK|adoptium|Java 8 (Temurin)|Java 8 (Temurin)
+Microsoft.OpenJDK.21|microsoft|Microsoft build of OpenJDK 21|Microsoft OpenJDK 21
+RubyInstallerTeam.RubyWithDevKit.3.4|ruby|Ruby with DevKit|DevKit'li Ruby
+PHP.PHP.8.4|php|PHP 8.4|PHP 8.4
+StrawberryPerl.StrawberryPerl|StrawberryPerl|Perl for Windows|Windows için Perl
+RProject.R|r-lib|The R language|R dili
+Julialang.Julia|JuliaLang|The Julia language|Julia dili
+zig.zig|ziglang|The Zig language|Zig dili
+Nim.Nim|nim-lang|The Nim language|Nim dili
+DEVCOM.Lua|lua|Lua interpreter|Lua yorumlayıcı
+Dart.Dart-SDK|dart-lang|Dart SDK|Dart SDK
+Google.DartSDK|dart-lang|Dart SDK|Dart SDK
+JetBrains.Kotlin.Compiler|JetBrains|Kotlin compiler|Kotlin derleyicisi
+Scala.Scala.3|scala|Scala 3|Scala 3
+Haskell.GHCup|haskell|Haskell toolchain|Haskell araç zinciri
+ErlangSolutions.Erlang|erlang|Erlang runtime|Erlang çalıştırıcı
+Erlang.ErlangOTP|erlang|Erlang runtime|Erlang çalıştırıcı
+Elixir.Elixir|elixir-lang|The Elixir language|Elixir dili
+Crystal.Crystal|crystal-lang|The Crystal language|Crystal dili
+Vlang.Vlang|vlang|The V language|V dili
+OCaml.opam|ocaml|OCaml package manager|OCaml paket yöneticisi
+Swift.Toolchain|swiftlang|Swift for Windows|Windows için Swift
+astral-sh.uv|astral-sh|Fast Python package manager|Hızlı Python paket yöneticisi
+Python.Launcher|python|Python launcher|Python başlatıcı
+pnpm.pnpm|pnpm|Fast package manager|Hızlı paket yöneticisi
+Yarn.Yarn|yarnpkg|JavaScript package manager|JavaScript paket yöneticisi
+CoreyButler.NVMforWindows|coreybutler|Switch Node versions|Node sürümü değiştirme
+Anaconda.Miniconda3|conda|Minimal conda|Küçük conda
+Anaconda.Anaconda3|conda|Python data distribution|Python veri dağıtımı
+
+[compiler]
+LLVM.LLVM|llvm|Clang and LLVM tools|Clang ve LLVM araçları
+Microsoft.VisualStudio.2022.BuildTools|microsoft|MSVC build tools 2022|MSVC derleme araçları 2022
+Microsoft.VisualStudio.BuildTools|microsoft|MSVC build tools, latest|MSVC derleme araçları, güncel
+Microsoft.VisualStudio.2022.Community|microsoft|Visual Studio 2022|Visual Studio 2022
+Microsoft.VisualStudio.Community|microsoft|Visual Studio, latest|Visual Studio, güncel
+BrechtSanders.WinLibs.POSIX.UCRT|brechtsanders|GCC and MinGW-w64|GCC ve MinGW-w64
+NASM.NASM|netwide-assembler|x86 assembler|x86 assembler
+yasm.yasm|yasm|Modular assembler|Modüler assembler
+FlatAssembler.FASM|tgrysztar|Flat assembler|Flat assembler
+Kitware.CMake|Kitware|Cross platform build system|Çapraz platform derleme sistemi
+Ninja-build.Ninja|ninja-build|Small fast build system|Küçük ve hızlı derleme sistemi
+mesonbuild.meson|mesonbuild|Build system|Derleme sistemi
+Bazel.Bazelisk|bazelbuild|Bazel launcher|Bazel başlatıcı
+xmake-io.xmake|xmake-io|Lua build utility|Lua ile derleme aracı
+Arm.GnuArmEmbeddedToolchain|ARM-software|ARM embedded toolchain|ARM gömülü araç zinciri
+Arm.GnuToolchain|ARM-software|GNU toolchain for ARM|ARM için GNU araçları
+Microsoft.WindowsSDK.10.0.26100|microsoft|Windows SDK|Windows SDK
+Microsoft.WindowsWDK.10.0.26100|microsoft|Windows Driver Kit|Windows Sürücü Kiti
+Microsoft.vcpkg|microsoft|C++ package manager|C++ paket yöneticisi
+Emscripten.Emscripten|emscripten-core|Compile to WebAssembly|WebAssembly'ye derleme
+WebAssembly.wabt|WebAssembly|WebAssembly binary toolkit|WebAssembly ikili araçları
+
+[editor]
+Microsoft.VisualStudioCode|microsoft|Code editor|Kod düzenleyici
+Microsoft.VisualStudioCode.Insiders|microsoft|VS Code insiders build|VS Code Insiders
+VSCodium.VSCodium|VSCodium|VS Code without telemetry|Telemetrisiz VS Code
+Anysphere.Cursor|getcursor|AI code editor|Yapay zekâlı kod düzenleyici
+Codeium.Windsurf|codeium|AI code editor|Yapay zekâlı kod düzenleyici
+ZedIndustries.Zed|zed-industries|Fast code editor|Hızlı kod düzenleyici
+Notepad++.Notepad++|notepad-plus-plus|Text editor|Metin düzenleyici
+SublimeHQ.SublimeText.4|sublimehq|Text editor|Metin düzenleyici
+Neovim.Neovim|neovim|Modal editor|Modal düzenleyici
+vim.vim|vim|The Vim editor|Vim düzenleyici
+GNU.Emacs|emacs-mirror|Emacs|Emacs
+Helix.Helix|helix-editor|Modal editor|Modal düzenleyici
+JetBrains.IntelliJIDEA.Community|JetBrains|Java IDE|Java IDE
+JetBrains.PyCharm.Community|JetBrains|Python IDE|Python IDE
+JetBrains.CLion|JetBrains|C and C++ IDE|C ve C++ IDE
+JetBrains.Rider|JetBrains|.NET IDE|.NET IDE
+JetBrains.GoLand|JetBrains|Go IDE|Go IDE
+JetBrains.WebStorm|JetBrains|JavaScript IDE|JavaScript IDE
+JetBrains.Toolbox|JetBrains|JetBrains app manager|JetBrains uygulama yöneticisi
+Obsidian.Obsidian|obsidianmd|Markdown knowledge base|Markdown bilgi tabanı
+Joplin.Joplin|laurent22|Notes|Notlar
+Microsoft.WindowsTerminal|microsoft|Modern terminal|Modern terminal
+Microsoft.PowerShell|PowerShell|PowerShell 7|PowerShell 7
+Nushell.Nushell|nushell|Structured data shell|Yapılandırılmış veri kabuğu
+wez.wezterm|wez|GPU terminal|GPU hızlandırmalı terminal
+Alacritty.Alacritty|alacritty|Minimal GPU terminal|Sade GPU terminali
+JanDeDobbeleer.OhMyPosh|JanDeDobbeleer|Prompt themes|Komut istemi temaları
+Starship.Starship|starship|Cross shell prompt|Kabuklar arası komut istemi
+
+[agent]
+Anthropic.Claude|anthropics|Claude desktop app|Claude masaüstü uygulaması
+Anthropic.ClaudeCode|anthropics|Claude in the terminal|Terminalde Claude
+OpenAI.Codex|openai|Codex command line|Codex komut satırı
+OpenAI.ChatGPT|openai|ChatGPT desktop|ChatGPT masaüstü
+Anomaly.OpenCode|anomalyco|OpenCode command line|OpenCode komut satırı
+Anomaly.OpenCode.Desktop|anomalyco|OpenCode desktop|OpenCode masaüstü
+Google.Antigravity|google-antigravity|Agent-first development app|Agent odaklı geliştirme uygulaması
+Google.AntigravityIDE|google-antigravity|Antigravity editor|Antigravity düzenleyici
+Google.GeminiCLI|google-gemini|Gemini in the terminal|Terminalde Gemini
+GitHub.Copilot|github|GitHub Copilot command line|GitHub Copilot komut satırı
+Alibaba.QwenCode|QwenLM|Qwen coding agent|Qwen kodlama agentı
+Block.Goose|block|Open source agent|Açık kaynak agent
+Warp.Warp|warpdotdev|Agentic terminal|Agent destekli terminal
+Amazon.Kiro|kirodotdev|Spec driven IDE|Şartname odaklı IDE
+
+[models]
+Ollama.Ollama|ollama|Run models locally|Modelleri yerelde çalıştırma
+ElementLabs.LMStudio|lmstudio-ai|Local model desktop app|Yerel model masaüstü uygulaması
+Jan.Jan|janhq|Offline chat assistant|Çevrimdışı sohbet asistanı
+nomic.gpt4all|nomic-ai|Local chat|Yerel sohbet
+ggml.llamacpp|ggml-org|llama.cpp binaries|llama.cpp ikilileri
+Mintplex.AnythingLLM|Mintplex-Labs|Chat with documents|Belgelerle sohbet
+LostRuins.KoboldCpp|LostRuins|GGUF runner|GGUF çalıştırıcı
+Nvidia.CUDA|NVIDIA|GPU compute toolkit|GPU hesaplama araç takımı
+
+[vcs]
+Git.Git|git|Version control|Sürüm kontrolü
+GitHub.cli|cli|GitHub command line|GitHub komut satırı
+GitHub.GitHubDesktop|desktop|GitHub graphical client|GitHub grafik istemcisi
+GLab.GLab|gitlabhq|GitLab command line|GitLab komut satırı
+TortoiseGit.TortoiseGit|TortoiseGit|Git in Explorer|Gezgin içinde Git
+Fork.Fork|fork-dev|Git client|Git istemcisi
+Axosoft.GitKraken|gitkraken|Git client|Git istemcisi
+JesseDuffield.lazygit|jesseduffield|Terminal Git UI|Terminalde Git arayüzü
+dandavison.delta|dandavison|Better diffs|Daha okunur farklar
+
+[devtool]
+BurntSushi.ripgrep.MSVC|BurntSushi|Fast text search|Hızlı metin arama
+sharkdp.fd|sharkdp|Fast file finder|Hızlı dosya bulucu
+sharkdp.bat|sharkdp|cat with highlighting|Renklendirmeli cat
+junegunn.fzf|junegunn|Fuzzy finder|Bulanık arama
+eza-community.eza|eza-community|Better ls|Gelişmiş ls
+ajeetdsouza.zoxide|ajeetdsouza|Smarter cd|Akıllı cd
+sharkdp.hyperfine|sharkdp|Command benchmarking|Komut hız ölçümü
+MikeFarah.yq|mikefarah|YAML processor|YAML işleyici
+GnuWin32.Make|mirror|GNU Make|GNU Make
+Casey.Just|casey|Command runner|Komut çalıştırıcı
+SQLite.SQLite|sqlite|SQLite tools|SQLite araçları
+DBBrowserForSQLite.DBBrowserForSQLite|sqlitebrowser|Browse SQLite files|SQLite dosyalarını inceleme
+dbeaver.dbeaver|dbeaver|Database client|Veritabanı istemcisi
+PostgreSQL.PostgreSQL.17|postgres|PostgreSQL server|PostgreSQL sunucusu
+Redis.Redis|redis|In-memory store|Bellek içi depo
+Google.Chrome|GoogleChrome|Chrome browser|Chrome tarayıcı
+Mozilla.Firefox|mozilla|Firefox browser|Firefox tarayıcı
+Brave.Brave|brave|Brave browser|Brave tarayıcı
+Flutter.Flutter|flutter|UI toolkit|Arayüz araç takımı
+Unity.UnityHub|Unity-Technologies|Unity engine manager|Unity motoru yöneticisi
+GodotEngine.GodotEngine|godotengine|Game engine|Oyun motoru
+
+[disasm]
+RadareOrg.Radare2|radareorg|The radare2 framework|radare2 çatısı
+Vector35.BinaryNinja|Vector35|Binary Ninja reverse engineering platform|Binary Ninja tersine mühendislik platformu
+Skylot.jadx|skylot|Dex to Java decompiler|Dex'ten Java'ya decompiler
+Nbauma109.JDGUIDuo|nbauma109|Java class decompiler|Java sınıf decompiler'ı
+uxmal.reko|uxmal|Open source binary decompiler|Açık kaynak ikili decompiler
+angr.angr-management|angr|GUI for the angr analysis platform|angr analiz platformunun arayüzü
+JPEXS.FFDec|jindrapetrik|Flash decompiler|Flash decompiler
+AssetRipper.AssetRipper|AssetRipper|Extract Unity game assets|Unity oyun varlıklarını çıkarma
+Perfare.Il2CppDumper|Perfare|Recover IL2CPP symbols|IL2CPP sembollerini kurtarma
+krzys-h.UndertaleModTool|krzys-h|GameMaker data editor|GameMaker veri düzenleyici
+ValveResourceFormat.Source2Viewer|ValveResourceFormat|Source 2 resource viewer|Source 2 kaynak görüntüleyici
+morkt.GARbro|morkt|Game archive browser|Oyun arşivi tarayıcı
+Tadis.ILens|github|.NET assembly browser|.NET assembly tarayıcı
+willibrandon.dotsider|willibrandon|.NET assembly inspector in the terminal|Terminalde .NET assembly inceleme
+
+[debuggers]
+DynamoRIO.DynamoRIO|DynamoRIO|Dynamic binary instrumentation|Dinamik ikili enstrümantasyon
+BaldurKarlsson.RenderDoc|baldurk|Graphics debugger|Grafik hata ayıklayıcı
+ByteDance.Debugtron|pd4d10|Debug Electron apps|Electron uygulamalarında hata ayıklama
+
+[pe]
+UPX.UPX|upx|The UPX packer and unpacker|UPX paketleyici ve açıcı
+Mandiant.FLOSS|mandiant|Extract obfuscated strings|Gizlenmiş dizgeleri çıkarma
+mentebinaria.retoolkit|mentebinaria|Bundle of reverse engineering tools|Tersine mühendislik araç paketi
+katahiromz.RisohEditor|katahiromz|Resource editor|Kaynak düzenleyici
+Malcat.MalcatLite|malcat|Binary inspector for malware analysts|Zararlı analistleri için ikili inceleyici
+secana.CertDump|secana|Dump certificates from executables|Çalıştırılabilirlerden sertifika dökümü
+lief-project.lief-patchelf|lief-project|Patch ELF files|ELF dosyalarını yamalama
+TravisGoodspeed.MaskROMTool|travisgoodspeed|Read bits from mask ROM photos|Mask ROM fotoğrafından bit okuma
+
+[hex]
+HHDSoftware.FreeHexEditorNeo|HHDSoftware|Free hex editor|Ücretsiz hex düzenleyici
+Carmix.HexWalk|gcarmix|Hex viewer and analyser|Hex görüntüleyici ve çözümleyici
+devil-tamachan.BinaryEditorBz|devil-tamachan|Fast binary editor|Hızlı ikili düzenleyici
+mentebinaria.dz6|mentebinaria|Terminal hex viewer|Terminalde hex görüntüleyici
+BinaryMark.BatchHexEditor|github|Edit many binaries at once|Birçok ikiliyi toplu düzenleme
+
+[network]
+Ngrok.Ngrok|ngrok|Expose local services|Yerel servisleri dışarı açma
+HannesSoftware.PCAPSurgery|github|Edit and merge captures|Yakalama dosyası düzenleme
+industrial-dave.PCAP-Sentry|industrial-dave|Analyse captures for threats|Yakalamalarda tehdit analizi
+epi052.feroxbuster|epi052|Content discovery|İçerik keşfi
+
+[forensics]
+PassMark.VolatilityWorkbench|volatilityfoundation|GUI for Volatility|Volatility için arayüz
+obsidianforensics.HindsightGUI|obsidianforensics|Browser history forensics|Tarayıcı geçmişi adli analizi
+SecurityRonin.disk4n6|SecurityRonin|Disk image forensics|Disk imajı adli analizi
+SecurityRonin.sqlite4n6|SecurityRonin|SQLite forensics|SQLite adli analizi
+SecurityRonin.blazehash|SecurityRonin|Fast forensic hashing|Hızlı adli özetleme
+hfiref0x.WinObjEx64|hfiref0x|Windows object explorer|Windows nesne gezgini
+
+[vm]
+SoftwareFreedomConservancy.QEMU|qemu|Machine emulator|Makine emülatörü
+
+[compiler]
+Xmake-io.Xmake|xmake-io|Lua build utility|Lua ile derleme aracı
+fasm.fasm|tgrysztar|Flat assembler|Flat assembler
+
+[language]
+Scala.Scala.2|scala|Scala 2|Scala 2
+VirtusLab.ScalaCLI|VirtusLab|Run Scala scripts|Scala betikleri çalıştırma
+
+[agent]
+Alibaba.QwenCodeDesktop|QwenLM|Qwen coding agent desktop|Qwen kodlama agentı masaüstü
+Google.GeminiDesktop|google-gemini|Gemini desktop app|Gemini masaüstü uygulaması
+
+[devtool]
+DBeaver.DBeaver.Community|dbeaver|Database client|Veritabanı istemcisi
+
+[editor]
+Typora.Typora|typora|Markdown editor|Markdown düzenleyici
+Microsoft.Azure.DataStudio|microsoft|Data editor|Veri düzenleyici
+Lapce.Lapce|lapce|Fast code editor|Hızlı kod düzenleyici
+Kakoune.Kakoune|mawww|Modal editor|Modal düzenleyici
+Figma.Figma|figma|Interface design|Arayüz tasarımı
+
+[devtool]
+Microsoft.DevHome|microsoft|Developer dashboard|Geliştirici paneli
+GitExtensionsTeam.GitExtensions|gitextensions|Git GUI|Git arayüzü
+Gerardog.gsudo|gerardog|sudo for Windows|Windows için sudo
+Microsoft.NuGet|NuGet|.NET package manager|.NET paket yöneticisi
+Google.Protobuf|protocolbuffers|Protocol Buffers compiler|Protocol Buffers derleyicisi
+Graphviz.Graphviz|ellson|Graph drawing|Çizge çizimi
+Doxygen.Doxygen|doxygen|Documentation from source|Kaynaktan belge üretme
+JohnMacFarlane.Pandoc|jgm|Document converter|Belge dönüştürücü
+MiKTeX.MiKTeX|MiKTeX|LaTeX distribution|LaTeX dağıtımı
+Wagoodman.Dive|wagoodman|Explore container images|Konteyner imajı inceleme
+Clement.bottom|ClementTsang|Terminal system monitor|Terminalde sistem izleme
+aristocratos.btop4win|aristocratos|Resource monitor|Kaynak izleme
+dalance.procs|dalance|Modern process viewer|Modern süreç görüntüleyici
+bootandy.dust|bootandy|Disk usage in the terminal|Terminalde disk kullanımı
+XAMPPRocky.tokei|XAMPPRocky|Count lines of code|Kod satırı sayma
+charmbracelet.gum|charmbracelet|Shell script UI|Betikler için arayüz
+charmbracelet.glow|charmbracelet|Markdown in the terminal|Terminalde Markdown
+sxyazi.yazi|sxyazi|Terminal file manager|Terminal dosya yöneticisi
+Gokcehan.lf|gokcehan|Terminal file manager|Terminal dosya yöneticisi
+Microsoft.Edit|microsoft|Terminal text editor|Terminal metin düzenleyici
+GNU.Nano|madnight|Simple terminal editor|Basit terminal düzenleyici
+Hashicorp.Vault|hashicorp|Secrets management|Gizli bilgi yönetimi
+Mozilla.Thunderbird|thunderbird|Mail client|E-posta istemcisi
+TheDocumentFoundation.LibreOffice|LibreOffice|Office suite|Ofis paketi
+SumatraPDF.SumatraPDF|sumatrapdfreader|Lightweight PDF reader|Hafif PDF okuyucu
+Calibre.calibre|kovidgoyal|E-book manager|E-kitap yöneticisi
+Discord.Discord|discord|Chat|Sohbet
+Telegram.TelegramDesktop|telegramdesktop|Messaging|Mesajlaşma
+OpenWhisperSystems.Signal|signalapp|Private messaging|Gizli mesajlaşma
+LocalSend.LocalSend|localsend|Share files on the LAN|Yerel ağda dosya paylaşımı
+qBittorrent.qBittorrent|qbittorrent|BitTorrent client|BitTorrent istemcisi
+Balena.Etcher|balena-io|Flash images to drives|İmajları sürücüye yazma
+Ventoy.Ventoy|ventoy|Multi boot USB|Çoklu önyüklemeli USB
+HermannSchinagl.LinkShellExtension|github|Manage links in Explorer|Gezginde bağlantı yönetimi
+Rclone.Rclone|rclone|Sync cloud storage|Bulut depolama eşitleme
+Syncthing.Syncthing|syncthing|Peer to peer sync|Eşler arası eşitleme
