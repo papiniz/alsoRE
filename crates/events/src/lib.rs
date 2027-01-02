@@ -30,6 +30,11 @@ pub enum Event {
     Script { ms: u64, pid: u32, text: String },
     Wmi { ms: u64, pid: u32, query: String },
     Persist { ms: u64, place: String, entry: String },
+    Tls { ms: u64, from: u16, ja3: String, sni: Option<String>, completed: bool },
+    Hit { ms: u64, from: u16, label: String, how: String },
+    Clipboard { ms: u64, before: String, after: String },
+    Kernel { ms: u64, pid: u32, ppid: u32, image: String },
+    Driver { ms: u64, path: String },
     Note { ms: u64, text: String },
 }
 
@@ -40,7 +45,7 @@ impl Event {
             Sample { pid, .. } | Process { pid, .. } | Exit { pid, .. } | Running { pid, .. } | Inject { pid, .. } | Image { pid, .. } | File { pid, .. } => Some(*pid),
             Reg { pid, .. } | Dns { pid, .. } | Connect { pid, .. } | Script { pid, .. } | Wmi { pid, .. } => Some(*pid),
             Http { pid, .. } | Raw { pid, .. } => (*pid != 0).then_some(*pid),
-            Drop { .. } | Persist { .. } | Note { .. } => None,
+            Drop { .. } | Persist { .. } | Tls { .. } | Hit { .. } | Clipboard { .. } | Kernel { .. } | Driver { .. } | Note { .. } => None,
         }
     }
 }
@@ -117,12 +122,14 @@ pub struct Config {
     pub seconds: u64,
     pub fake_network: bool,
     pub hide_vm: bool,
+    pub kernel: bool,
+    pub profile: String,
     pub addresses: Vec<String>,
 }
 
 impl Default for Config {
     fn default() -> Self {
-        Self { sample: String::new(), seconds: 120, fake_network: true, hide_vm: true, addresses: Vec::new() }
+        Self { sample: String::new(), seconds: 120, fake_network: true, hide_vm: true, kernel: false, profile: "all".into(), addresses: Vec::new() }
     }
 }
 

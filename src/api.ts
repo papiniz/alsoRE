@@ -54,7 +54,7 @@ export interface ToolPlugin {
   host: "x64dbg" | "ida" | "ghidra" | "cutter" | "binja" | "burp" | "imhex";
   name: string;
   repo: string;
-  mode: "asset" | "source" | "archive" | "binja" | "bapp" | "imhex" | "guide";
+  mode: "asset" | "source" | "archive" | "binja" | "bapp" | "imhex" | "bundled" | "guide";
   ida: string | null;
   category: string | null;
   homepage: string | null;
@@ -233,10 +233,11 @@ export interface Behaviour {
   processes: { pid: number; ppid: number; depth: number; image: string; cmd: string; decoded: string | null; ended: boolean }[];
   connections: { process: string; target: string; port: number; udp: boolean }[];
   domains: string[];
-  requests: { process: string; method: string; url: string; headers: string; body: string; size: number }[];
+  requests: { process: string; method: string; url: string; headers: string; body: string; size: number; ja3: string | null }[];
   files: { process: string; op: string; path: string }[];
   drops: { path: string; size: number; sha256: string; program: boolean; saved: boolean }[];
   registry: { process: string; delete: boolean; key: string; value: string; data: string }[];
+  tls: { process: string; ja3: string; sni: string | null; completed: boolean }[];
   persistence: [string, string][];
   scripts: string[];
   notes: string[];

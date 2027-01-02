@@ -61,6 +61,17 @@ pub async fn monitor_start(state: tauri::State<'_, State>, path: PathBuf, option
     blocking(move || workbench::start_monitor(&env, &path, &monitor_exe()?, &options)).await
 }
 
+#[derive(serde::Serialize)]
+pub struct KernelState {
+    ready: bool,
+    folder: PathBuf,
+}
+
+#[tauri::command]
+pub async fn kernel_state(state: tauri::State<'_, State>) -> Result<KernelState, String> {
+    Ok(KernelState { ready: workbench::kernel_ready(&state.env), folder: workbench::kernel_folder(&state.env) })
+}
+
 #[tauri::command]
 pub async fn monitor_report(state: tauri::State<'_, State>, id: String) -> Result<re_core::behaviour::Report, String> {
     let env = state.env.clone();

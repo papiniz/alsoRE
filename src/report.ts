@@ -36,6 +36,7 @@ export function indicators(b: Behaviour): string {
     ...b.connections.filter((c) => /^[\d.:a-f]+$/i.test(c.target)).map((c) => `${c.target}:${c.port}`),
     ...b.drops.map((d) => d.sha256),
     ...b.drops.map((d) => d.path),
+    ...b.tls.map((row) => `ja3:${row.ja3}`),
   ]);
   return [...found].join("\n");
 }
@@ -49,7 +50,12 @@ export function behaviourMarkdown(name: string, b: Behaviour): string {
   }
   lines.push("", "## Processes", ...b.processes.map((p) => `${"  ".repeat(p.depth)}- ${flat(p.image)} (${p.pid}): ${flat(p.cmd)}`));
   lines.push("", "## Sent to the network");
-  for (const r of b.requests) lines.push(`### ${flat(r.method)} ${flat(r.url)} (${r.size} bytes)`, block(`${r.headers}\n${r.body}`.trim()));
+  for (const r of b.requests) lines.push(`### ${flat(r.method)} ${flat(r.url)}${r.ja3 ? ` (JA3 ${r.ja3})` : ""} (${r.size} bytes)`, block(`${r.headers}\n${r.body}`.trim()));
+  lines.push(
+    "",
+    "## TLS handshakes",
+    ...b.tls.map((row) => `- ${flat(row.sni ?? "(no name)")} JA3 ${row.ja3} ${row.completed ? "" : "(not completed)"} ${flat(row.process)}`),
+  );
   lines.push("", "## Connections", ...b.connections.map((c) => `- ${flat(c.target)}:${c.port} ${c.udp ? "UDP" : "TCP"} ${flat(c.process)}`));
   lines.push("", "## Dropped files", ...b.drops.map((d) => `- ${flat(d.path)} ${d.size} bytes ${d.sha256}${d.program ? " (program)" : ""}`));
   lines.push("", "## File changes", ...b.files.map((f) => `- ${f.op} ${flat(f.path)}`));

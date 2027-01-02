@@ -2,7 +2,7 @@
   "name": "alsore",
   "displayName": "alsoRE",
   "description": "Manage your coding agents for reverse engineering: plugins, MCP servers, skills, rules, memory and quota.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "alsore",
   "icon": "media/icon.png",
   "engines": { "vscode": "^1.90.0" },

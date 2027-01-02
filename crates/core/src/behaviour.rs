@@ -23,6 +23,7 @@ pub struct Report {
     pub files: Vec<FileRow>,
     pub drops: Vec<Dropped>,
     pub registry: Vec<RegRow>,
+    pub tls: Vec<TlsRow>,
     pub persistence: Vec<(String, String)>,
     pub scripts: Vec<String>,
     pub notes: Vec<String>,
@@ -63,6 +64,15 @@ pub struct Request {
     pub headers: String,
     pub body: String,
     pub size: u64,
+    pub ja3: Option<String>,
+}
+
+#[derive(Serialize, Debug)]
+pub struct TlsRow {
+    pub process: String,
+    pub ja3: String,
+    pub sni: Option<String>,
+    pub completed: bool,
 }
 
 #[derive(Serialize, Debug)]
@@ -263,13 +273,20 @@ pub fn build(events: &[Event]) -> Report {
     let mine = |pid: u32| tree.has(pid);
 
     let mut hosts: HashMap<u16, String> = HashMap::new();
+    let mut tls_by_port: HashMap<u16, String> = HashMap::new();
     for e in events {
         if let Event::Http { from, url, .. } = e {
             let host = url.split("//").nth(1).unwrap_or(url).split('/').next().unwrap_or_default();
             hosts.insert(*from, host.to_string());
         }
+        if let Event::Tls { from, ja3, completed: true, .. } = e {
+            if !ja3.is_empty() {
+                tls_by_port.insert(*from, ja3.clone());
+            }
+        }
     }
 
+    let etw_processes: BTreeSet<u32> = events.iter().filter_map(|e| if let Event::Process { pid, .. } = e { Some(*pid) } else { None }).collect();
     let mut seen_connections = BTreeSet::new();
     let mut seen_files = BTreeSet::new();
     let mut seen_scripts = BTreeSet::new();
@@ -328,6 +345,37 @@ pub fn build(events: &[Event]) -> Report {
                     found.add("contacted", "medium", "T1071.004", domain.clone());
                 }
             }
+            Event::Tls { from, ja3, sni, completed, .. }
+                if ports.get(from).map_or(!sni.as_deref().is_some_and(windows_traffic), |p| mine(*p)) =>
+            {
+                let pid = ports.get(from).copied();
+                if !completed {
+                    let where_ = sni.clone().unwrap_or_else(|| "an unnamed address".into());
+                    found.add("pinning", "medium", "", format!("{where_}: JA3 {ja3}"));
+                }
+                if let Some(host) = sni.clone() {
+                    if domains.insert(host.clone()) {
+                        found.add("contacted", "medium", "T1071.004", host);
+                    }
+                }
+                if report.tls.len() < ROWS {
+                    report.tls.push(TlsRow { process: pid.map(name).unwrap_or_default(), ja3: ja3.clone(), sni: sni.clone(), completed: *completed });
+                }
+            }
+            Event::Hit { from, label, how, .. } => {
+                let pid = ports.get(from).copied();
+                if pid.is_some_and(|p| !mine(p)) {
+                    continue;
+                }
+                let evidence = format!("{label} ({how}): {}", pid.map(name).unwrap_or_default());
+                found.add("stolen", "high", "T1041", evidence.clone());
+                found.add("stolen", "high", "T1555", evidence);
+            }
+            Event::Clipboard { before, after, .. } => {
+                let evidence = format!("{before} → {after}");
+                found.add("clipper", "high", "T1115", evidence.clone());
+                found.add("clipper", "high", "T1565.002", evidence);
+            }
             Event::Http { from, method, url, headers, body, size, .. } => {
                 let pid = ports.get(from).copied();
                 if pid.map_or(windows_traffic(url), |p| !mine(p)) {
@@ -346,6 +394,7 @@ pub fn build(events: &[Event]) -> Report {
                         headers: headers.clone(),
                         body: body.clone(),
                         size: *size,
+                        ja3: tls_by_port.get(from).cloned(),
                     });
                 }
             }
@@ -363,6 +412,7 @@ pub fn build(events: &[Event]) -> Report {
                         headers: String::new(),
                         body: data.clone(),
                         size: *size,
+                        ja3: tls_by_port.get(from).cloned(),
                     });
                 }
             }
@@ -438,6 +488,13 @@ pub fn build(events: &[Event]) -> Report {
                 found.add("persistence", "high", attack, format!("{place}: {entry}"));
                 report.persistence.push((place.clone(), entry.clone()));
             }
+            Event::Kernel { pid, ppid, image, .. } if mine(*ppid) && !etw_processes.contains(pid) => {
+                found.add("hidden", "medium", "T1562.006", format!("{image} ({pid})"));
+            }
+            Event::Driver { path, .. } => {
+                found.add("driver", "high", "T1543.003", path.clone());
+                found.add("driver", "high", "T1014", path.clone());
+            }
             Event::Note { text, .. } if report.notes.len() < 20 => report.notes.push(text.clone()),
             _ => {}
         }
@@ -490,6 +547,11 @@ mod tests {
             Event::Connect { ms: 0, pid: 100, ip: "10.77.0.2".into(), port: 443, udp: false, local: 5000 },
             Event::Connect { ms: 0, pid: 900, ip: "10.77.0.2".into(), port: 80, udp: false, local: 5001 },
             Event::Connect { ms: 0, pid: 101, ip: "203.0.113.5".into(), port: 4444, udp: false, local: 5002 },
+            Event::Hit { ms: 0, from: 5000, label: "wallet-seed".into(), how: "base64".into() },
+            Event::Hit { ms: 0, from: 5001, label: "discord-token".into(), how: "plain".into() },
+            Event::Clipboard { ms: 0, before: "bc1qaaaa".into(), after: "bc1qbbbb".into() },
+            Event::Tls { ms: 0, from: 5000, ja3: "abc123".into(), sni: Some("c2.example".into()), completed: true },
+            Event::Tls { ms: 0, from: 5002, ja3: "def456".into(), sni: Some("pin.example".into()), completed: false },
             http(5000, "https://c2.example/gate", "id=1"),
             http(5001, "http://other.example/x", "noise"),
             http(6000, "http://www.msftconnecttest.com/connecttest.txt", ""),
@@ -499,15 +561,39 @@ mod tests {
         ];
         let report = build(&events);
         let ids: Vec<_> = report.findings.iter().map(|f| (f.id, f.severity)).collect();
-        for expected in [("backups", "high"), ("persistence", "high"), ("sent", "high"), ("selfdelete", "high"), ("contacted", "medium")] {
+        for expected in [("backups", "high"), ("persistence", "high"), ("sent", "high"), ("selfdelete", "high"), ("contacted", "medium"), ("pinning", "medium"), ("stolen", "high"), ("clipper", "high")] {
             assert!(ids.contains(&expected), "{expected:?} in {ids:?}");
         }
         assert_eq!(report.requests.len(), 1);
         assert_eq!(report.requests[0].process, "a.exe (100)");
+        assert_eq!(report.requests[0].ja3.as_deref(), Some("abc123"));
+        assert!(report.domains.contains(&"pin.example".to_string()));
+        assert_eq!(report.tls.len(), 2);
+        let stolen = report.findings.iter().find(|f| f.id == "stolen").unwrap();
+        assert_eq!(stolen.evidence, ["wallet-seed (base64): a.exe (100)"], "a hit from a process outside the sample is left out");
+        assert_eq!(stolen.attack, ["T1041", "T1555"]);
         assert_eq!(report.processes.iter().map(|p| (p.pid, p.depth)).collect::<Vec<_>>(), [(100, 0), (101, 1)]);
         assert_eq!(report.connections[0].target, "c2.example");
         assert_eq!(report.files.len(), 1);
         assert_eq!(report.findings[0].severity, "high");
+    }
+
+    #[test]
+    fn the_kernel_sees_what_user_mode_tracing_missed() {
+        let events = vec![
+            Event::Sample { ms: 0, pid: 100 },
+            Event::Process { ms: 1, pid: 100, ppid: 4, image: "a.exe".into(), cmd: "a.exe".into() },
+            Event::Process { ms: 2, pid: 101, ppid: 100, image: "seen.exe".into(), cmd: "seen.exe".into() },
+            Event::Kernel { ms: 2, pid: 101, ppid: 100, image: "seen.exe".into() },
+            Event::Kernel { ms: 3, pid: 102, ppid: 100, image: r"C:\x\ghost.exe".into() },
+            Event::Driver { ms: 4, path: r"C:\Windows\System32\drivers\evil.sys".into() },
+        ];
+        let report = build(&events);
+        let hidden = report.findings.iter().find(|f| f.id == "hidden").expect("hidden process");
+        assert_eq!(hidden.evidence, [r"C:\x\ghost.exe (102)"]);
+        assert_eq!(hidden.attack, ["T1562.006"]);
+        let driver = report.findings.iter().find(|f| f.id == "driver").expect("driver");
+        assert_eq!(driver.attack, ["T1014", "T1543.003"]);
     }
 
     #[test]

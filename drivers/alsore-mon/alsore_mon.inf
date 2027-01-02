@@ -1,0 +1,38 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-B9C0-08002BE10318}
+Provider    = %Provider%
+CatalogFile = alsore_mon.cat
+DriverVer   = 01/02/2027,1.0.0.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %Disk%,,,""
+
+[SourceDisksFiles]
+alsore_mon.sys = 1
+
+[DefaultInstall.NTamd64]
+CopyFiles = Driver.Files
+
+[DefaultInstall.NTamd64.Services]
+AddService = AlsoreMon,0x00000002,Service.Install
+
+[Driver.Files]
+alsore_mon.sys
+
+[Service.Install]
+DisplayName    = %Service%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %13%\alsore_mon.sys
+
+[Strings]
+Provider = "alsoRE"
+Disk     = "alsoRE monitor driver"
+Service  = "alsoRE monitor"

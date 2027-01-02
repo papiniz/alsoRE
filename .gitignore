@@ -12,3 +12,5 @@ src-tauri/resources/
 *.key.pub
 *.log
 .env
+drivers/alsore-mon/out/
+drivers/alsore-mon/submission/

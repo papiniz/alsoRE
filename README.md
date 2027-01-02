@@ -40,10 +40,29 @@ connections, and what was sent to the network. Dropped files are kept in `droppe
 
 Screenshots show the Turkish interface with sample data.
 
+Since 1.0.1 the run also:
+
+- fingerprints each TLS handshake (JA3 and server name) and flags clients that reject our certificate, which usually
+  means certificate pinning;
+- answers SMTP and FTP well enough to capture mail bodies and logins, and writes a packet capture (`capture.pcapng`);
+- plants decoy secrets (browser passwords and cookies, wallets, SSH and cloud keys, a clipboard address) from a chosen
+  profile, and reports which ones left the machine, in plain text or base64, or inside a zip;
+- can add a kernel driver that sees new processes, remote threads, driver loads and autorun writes (see
+  `drivers/alsore-mon`; it only works once Microsoft has signed it).
+
+## IDA Pro toolkit
+
+`plugins/ida` holds **alsoRE Toolkit**, one dockable window for IDA Pro 9 (install it from the tool plugin list, or copy
+both files to the IDA plugins folder). It finds and decodes XOR-hidden text, collects links and stack strings, finds
+crypto constants and key candidates and checks them by decrypting, decrypts with RC4, AES, ChaCha20 and TEA, finds VM
+dispatchers, stubs and handlers, and lifts bytecode of simple stack-based VMs to pseudo-C. Everything is a heuristic
+and shows its guess so you can correct it.
+
 ## Things to know
 
 - Watched runs need Windows Pro, Enterprise or Education with the Windows Sandbox feature turned on.
-- The monitor uses Event Tracing for Windows and the Windows connection audit. It installs no driver of its own.
+- The monitor uses Event Tracing for Windows and the Windows connection audit. The kernel driver is optional and only
+  loads when you have put the Microsoft-signed package in the app's drivers folder.
 - By default the sandbox has no network card: a loopback adapter answers DNS, HTTP and HTTPS inside it, and nothing
   leaves.
 - With the real internet the file can reach other computers from your address, and HTTPS is not decrypted.
@@ -96,6 +115,8 @@ before starting the app.
 | `src-tauri/` | Desktop shell and commands |
 | `crates/core/` | Agent configs, installers, memory, quota, models, store, tool plugins, triage, kits, updates |
 | `crates/agent/` | The monitor that runs inside Windows Sandbox |
+| `drivers/alsore-mon/` | The optional kernel driver and the steps to get it signed |
+| `plugins/ida/` | The IDA Pro toolkit |
 | `crates/events/` | The log format the monitor and the app share |
 | `crates/compact-mcp/` | The gateway, and `ctl` commands used by the IDE panel |
 | `catalog/` | Applications, tool plugins, kits, MCP servers and the skill index |

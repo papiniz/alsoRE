@@ -8,6 +8,10 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::AtomicBool;
 
 const CATALOG: &str = include_str!("../../../catalog/plugins.json");
+const IDA_TOOLKIT: [(&str, &str); 2] = [
+    ("alsore_toolkit.py", include_str!("../../../plugins/ida/alsore_toolkit.py")),
+    ("alsore_crypto.py", include_str!("../../../plugins/ida/alsore_crypto.py")),
+];
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct ToolPlugin {
@@ -433,6 +437,14 @@ async fn plan_source(env: &Env, plugin: &ToolPlugin, root: &Path) -> Result<(Ins
     Ok((record, planned))
 }
 
+fn plan_bundled(plugin: &ToolPlugin, root: &Path) -> Result<(Installed, Vec<Planned>)> {
+    if plugin.id != "alsore-toolkit" {
+        bail!("this plugin has to be set up by hand");
+    }
+    let planned = IDA_TOOLKIT.iter().map(|(name, text)| Planned { target: root.join(name), bytes: text.as_bytes().to_vec() }).collect();
+    Ok((Installed { version: env!("CARGO_PKG_VERSION").to_string(), files: Vec::new(), verified: true }, planned))
+}
+
 fn write_planned(env: &Env, id: &str, mut record: Installed, planned: Vec<Planned>) -> Result<Installed> {
     if planned.is_empty() {
         bail!("nothing in the download matches the expected layout");
@@ -468,6 +480,7 @@ pub async fn install(env: &Env, id: &str) -> Result<Installed> {
     let (record, planned) = match plugin.mode.as_str() {
         "asset" => plan_asset(env, &plugin, host, &root).await?,
         "source" => plan_source(env, &plugin, &root).await?,
+        "bundled" => plan_bundled(&plugin, &root)?,
         "archive" | "binja" | "bapp" | "imhex" => plan_download(env, &plugin, host, &root).await?,
         _ => bail!("this plugin has to be set up by hand"),
     };
@@ -545,6 +558,7 @@ mod tests {
                 "asset" => regex::Regex::new(p.asset.as_deref().unwrap().replace("{IDA}", "1").replace("{GHIDRA}", "1").as_str()).map(|_| ()).unwrap(),
                 "source" | "imhex" => assert!(p.commit.is_some() && !p.paths.is_empty()),
                 "archive" => assert!(p.sha256.is_some() && p.url.as_deref().unwrap().starts_with("https://")),
+                "bundled" => assert!(p.repo == "papiniz/alsoRE"),
                 "binja" | "bapp" => assert!(p.url.as_deref().unwrap().starts_with("https://")),
                 mode => assert_eq!(mode, "guide"),
             }

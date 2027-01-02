@@ -77,6 +77,7 @@ pub fn run() {
             workshop::workbench_open,
             workshop::sandbox_start,
             workshop::monitor_start,
+            workshop::kernel_state,
             workshop::monitor_report,
             workshop::monitor_stop,
             workshop::monitor_folder,

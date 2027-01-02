@@ -147,12 +147,30 @@ pub fn start_sandbox(env: &Env, file: &Path, wanted: &[String]) -> Result<()> {
     Ok(())
 }
 
-#[derive(Deserialize, Clone, Copy, Debug)]
+#[derive(Deserialize, Clone, Debug)]
 #[serde(rename_all = "camelCase")]
 pub struct MonitorOptions {
     pub seconds: u64,
     pub fake_network: bool,
     pub hide_vm: bool,
+    #[serde(default)]
+    pub kernel: bool,
+    #[serde(default = "default_profile")]
+    pub profile: String,
+}
+
+fn default_profile() -> String {
+    "all".into()
+}
+
+pub const DRIVER_FILES: [&str; 3] = ["alsore_mon.sys", "alsore_mon.inf", "alsore_mon.cat"];
+
+pub fn kernel_folder(env: &Env) -> PathBuf {
+    env.data.join("drivers").join("alsore-mon")
+}
+
+pub fn kernel_ready(env: &Env) -> bool {
+    DRIVER_FILES.iter().all(|f| kernel_folder(env).join(f).is_file())
 }
 
 pub fn monitor_config(root: &Path, agent: &str, options: &MonitorOptions) -> String {
@@ -186,6 +204,16 @@ pub fn prepare_monitor(env: &Env, file: &Path, agent: &Path, options: &MonitorOp
         std::fs::create_dir_all(root.join(folder))?;
     }
     std::fs::copy(file, root.join("sample").join(&name)).context("cannot copy the file (antivirus may have blocked it)")?;
+    if options.kernel {
+        if !kernel_ready(env) {
+            bail!("driver-missing");
+        }
+        let target = root.join("bin").join("kernel");
+        std::fs::create_dir_all(&target)?;
+        for f in DRIVER_FILES {
+            std::fs::copy(kernel_folder(env).join(f), target.join(f))?;
+        }
+    }
     let disguised = format!("svc-{:04x}.exe", stamp % 0x10000);
     std::fs::copy(agent, root.join("bin").join(&disguised))?;
     let addresses = triage::analyze(file)
@@ -207,6 +235,8 @@ pub fn prepare_monitor(env: &Env, file: &Path, agent: &Path, options: &MonitorOp
         seconds: options.seconds.clamp(20, 1800),
         fake_network: options.fake_network,
         hide_vm: options.hide_vm,
+        kernel: options.kernel,
+        profile: if ["none", "office", "developer", "crypto", "gamer", "all"].contains(&options.profile.as_str()) { options.profile.clone() } else { "all".into() },
         addresses,
     };
     std::fs::write(root.join("bin").join("config.json"), serde_json::to_string(&config)?)?;
@@ -277,17 +307,38 @@ mod tests {
         std::fs::write(&file, "see 203.0.113.9 and http://198.51.100.4/x").unwrap();
         let agent = env.home.join("agent.exe");
         std::fs::write(&agent, "MZ").unwrap();
-        let options = MonitorOptions { seconds: 5, fake_network: true, hide_vm: true };
+        let options = MonitorOptions { seconds: 5, fake_network: true, hide_vm: true, kernel: false, profile: "crypto".into() };
         let (id, wsb) = prepare_monitor(&env, &file, &agent, &options).unwrap();
         let text = std::fs::read_to_string(&wsb).unwrap();
         assert!(text.contains("<Networking>Disable</Networking>"));
         assert_eq!(text.matches("<ReadOnly>true</ReadOnly>").count(), 2);
         assert_eq!(text.matches("<ReadOnly>false</ReadOnly>").count(), 1);
         let config: Config = serde_json::from_str(&std::fs::read_to_string(wsb.parent().unwrap().join("bin/config.json")).unwrap()).unwrap();
-        assert_eq!((config.seconds, config.sample.as_str()), (20, "C:\\Sample\\bad.exe"));
+        assert_eq!((config.seconds, config.sample.as_str(), config.profile.as_str()), (20, "C:\\Sample\\bad.exe", "crypto"));
         assert!(config.addresses.contains(&"203.0.113.9".to_string()), "{:?}", config.addresses);
         assert_eq!(monitor_report(&env, &id).unwrap().phase, "starting");
         monitor_stop(&env, &id).unwrap();
         assert!(monitor_report(&env, "..").is_err() && monitor_folder(&env, "a/b").is_err());
+    }
+    #[test]
+    fn kernel_monitoring_needs_the_signed_driver_package() {
+        let env = crate::paths::temp_env("kernel");
+        let file = env.home.join("bad.exe");
+        std::fs::write(&file, "x").unwrap();
+        let agent = env.home.join("agent.exe");
+        std::fs::write(&agent, "MZ").unwrap();
+        let options = MonitorOptions { seconds: 30, fake_network: true, hide_vm: true, kernel: true, profile: "none".into() };
+        assert_eq!(prepare_monitor(&env, &file, &agent, &options).unwrap_err().to_string(), "driver-missing");
+        assert!(!kernel_ready(&env));
+        std::fs::create_dir_all(kernel_folder(&env)).unwrap();
+        for f in DRIVER_FILES {
+            std::fs::write(kernel_folder(&env).join(f), f).unwrap();
+        }
+        assert!(kernel_ready(&env));
+        let (_, wsb) = prepare_monitor(&env, &file, &agent, &options).unwrap();
+        let bin = wsb.parent().unwrap().join("bin");
+        assert!(DRIVER_FILES.iter().all(|f| bin.join("kernel").join(f).is_file()));
+        let config: Config = serde_json::from_str(&std::fs::read_to_string(bin.join("config.json")).unwrap()).unwrap();
+        assert!(config.kernel);
     }
 }

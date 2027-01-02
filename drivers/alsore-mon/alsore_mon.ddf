@@ -1,0 +1,12 @@
+.OPTION EXPLICIT
+.Set CabinetFileCountThreshold=0
+.Set FolderFileCountThreshold=0
+.Set FolderSizeThreshold=0
+.Set MaxCabinetSize=0
+.Set MaxDiskFileCount=0
+.Set DiskDirectoryTemplate=submission
+.Set CabinetNameTemplate=alsore_mon.cab
+.Set Cabinet=on
+.Set Compress=on
+out\alsore_mon.sys
+alsore_mon.inf

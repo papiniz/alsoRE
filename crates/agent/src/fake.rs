@@ -1,3 +1,5 @@
+use crate::decoys::Decoys;
+use crate::tls_info;
 use crate::trace::Sink;
 use anyhow::{anyhow, Context, Result};
 use rcgen::{BasicConstraints, CertificateParams, DnType, IsCa, Issuer, KeyPair};
@@ -76,7 +78,13 @@ pub fn preview(data: &[u8]) -> String {
     }
 }
 
-fn serve(stream: &mut (impl Read + Write), sink: &Sink, from: u16, tls: bool, port: u16, ip: String) {
+fn hits(decoys: &Decoys, sink: &Sink, from: u16, data: &[u8]) {
+    for (label, how) in decoys.scan(data) {
+        sink.send(Event::Hit { ms: sink.ms(), from, label: label.into(), how });
+    }
+}
+
+fn serve(stream: &mut (impl Read + Write), sink: &Sink, decoys: &Decoys, from: u16, tls: bool, port: u16, ip: String) {
     let mut data = Vec::new();
     let mut chunk = [0u8; 8192];
     loop {
@@ -92,6 +100,7 @@ fn serve(stream: &mut (impl Read + Write), sink: &Sink, from: u16, tls: bool, po
     if data.is_empty() {
         return;
     }
+    hits(decoys, sink, from, &data);
     if let Some((request, head)) = parse_head(&data) {
         let body = &data[head.min(data.len())..];
         let host = if request.host.is_empty() { ip } else { request.host };
@@ -166,12 +175,13 @@ impl ResolvesServerCert for Leaves {
 pub struct Internet {
     sink: Sink,
     tls: Arc<rustls::ServerConfig>,
+    decoys: Arc<Decoys>,
     ports: Mutex<HashSet<u16>>,
     pub certificate: String,
 }
 
 impl Internet {
-    pub fn new(sink: Sink) -> Result<Arc<Self>> {
+    pub fn new(sink: Sink, decoys: Arc<Decoys>) -> Result<Arc<Self>> {
         let (leaves, certificate) = Leaves::new()?;
         let tls = rustls::ServerConfig::builder_with_provider(Arc::new({
                 #[allow(deprecated)]
@@ -181,7 +191,7 @@ impl Internet {
             .with_safe_default_protocol_versions()?
             .with_no_client_auth()
             .with_cert_resolver(Arc::new(leaves));
-        Ok(Arc::new(Self { sink, tls: Arc::new(tls), ports: Mutex::default(), certificate }))
+        Ok(Arc::new(Self { sink, tls: Arc::new(tls), decoys, ports: Mutex::default(), certificate }))
     }
 
     pub fn start(self: &Arc<Self>) -> Result<()> {
@@ -223,19 +233,115 @@ impl Internet {
         let _ = stream.set_read_timeout(Some(Duration::from_secs(4)));
         let ip = stream.local_addr().map(|a| a.ip().to_string()).unwrap_or_default();
         let from = stream.peer_addr().map(|a| a.port()).unwrap_or(0);
-        if matches!(port, 21 | 25 | 587 | 6667) {
-            let _ = stream.write_all(b"220 ready\r\n");
+        match port {
+            25 | 587 => return smtp(&mut stream, &self.sink, &self.decoys, from, &ip),
+            21 => return ftp(&mut stream, &self.sink, &self.decoys, from, &ip),
+            6667 => {
+                let _ = stream.write_all(b"220 ready\r\n");
+            }
+            _ => {}
         }
-        let mut first = [0u8; 2];
-        if matches!(stream.peek(&mut first), Ok(2)) && first == [0x16, 0x03] {
+        if let Some(raw) = tls_info::peek_client_hello(&stream) {
+            let hello = tls_info::parse_client_hello(&raw);
+            let ja3 = hello.as_ref().map(tls_info::ja3_hash).unwrap_or_default();
+            let sni = hello.and_then(|h| h.sni);
             let Ok(session) = rustls::ServerConnection::new(self.tls.clone()) else { return };
             let mut secure = rustls::StreamOwned::new(session, stream);
-            serve(&mut secure, &self.sink, from, true, port, ip);
-            secure.conn.send_close_notify();
-            let _ = secure.flush();
+            let completed = secure.conn.complete_io(&mut secure.sock).is_ok();
+            self.sink.send(Event::Tls { ms: self.sink.ms(), from, ja3, sni, completed });
+            if completed {
+                serve(&mut secure, &self.sink, &self.decoys, from, true, port, ip);
+                secure.conn.send_close_notify();
+                let _ = secure.flush();
+            }
         } else {
-            serve(&mut stream, &self.sink, from, false, port, ip);
+            serve(&mut stream, &self.sink, &self.decoys, from, false, port, ip);
         }
+    }
+}
+
+fn log_line(sink: &Sink, decoys: &Decoys, from: u16, ip: &str, port: u16, line: &str) {
+    hits(decoys, sink, from, line.as_bytes());
+    sink.send(Event::Raw { ms: sink.ms(), pid: 0, from, ip: ip.to_string(), port, data: line.to_string(), size: line.len() as u64 });
+}
+
+fn smtp(stream: &mut TcpStream, sink: &Sink, decoys: &Decoys, from: u16, ip: &str) {
+    let _ = stream.write_all(b"220 mail.local ESMTP\r\n");
+    let mut mail_from = String::new();
+    let mut to = Vec::new();
+    while let Some(line) = tls_info::read_line(stream, LIMIT) {
+        let upper = line.trim().to_ascii_uppercase();
+        log_line(sink, decoys, from, ip, 25, &line);
+        let reply: &[u8] = if upper.starts_with("EHLO") || upper.starts_with("HELO") {
+            b"250 mail.local, pleased to meet you\r\n"
+        } else if upper.starts_with("MAIL FROM") {
+            mail_from = line;
+            b"250 OK\r\n"
+        } else if upper.starts_with("RCPT TO") {
+            to.push(line);
+            b"250 OK\r\n"
+        } else if upper.starts_with("DATA") {
+            let _ = stream.write_all(b"354 Start mail input; end with <CRLF>.<CRLF>\r\n");
+            let mut body = String::new();
+            while let Some(line) = tls_info::read_line(stream, LIMIT) {
+                if line == "." {
+                    break;
+                }
+                body.push_str(line.strip_prefix('.').unwrap_or(&line));
+                body.push('\n');
+                if body.len() > LIMIT {
+                    break;
+                }
+            }
+            hits(decoys, sink, from, body.as_bytes());
+            sink.send(Event::Http {
+                ms: sink.ms(),
+                pid: 0,
+                from,
+                tls: false,
+                method: "DATA".into(),
+                url: format!("smtp://{ip}/{}", to.join(",")),
+                headers: mail_from.clone(),
+                body: preview(body.as_bytes()),
+                size: body.len() as u64,
+            });
+            b"250 OK: queued\r\n"
+        } else if upper.starts_with("QUIT") {
+            let _ = stream.write_all(b"221 Bye\r\n");
+            break;
+        } else if upper.starts_with("STARTTLS") {
+            b"454 TLS not available\r\n"
+        } else {
+            b"250 OK\r\n"
+        };
+        let _ = stream.write_all(reply);
+    }
+}
+
+fn ftp(stream: &mut TcpStream, sink: &Sink, decoys: &Decoys, from: u16, ip: &str) {
+    let _ = stream.write_all(b"220 Microsoft FTP Service\r\n");
+    while let Some(line) = tls_info::read_line(stream, 4096) {
+        let upper = line.trim().to_ascii_uppercase();
+        log_line(sink, decoys, from, ip, 21, &line);
+        let reply: &[u8] = if upper.starts_with("USER") {
+            b"331 Password required\r\n"
+        } else if upper.starts_with("PASS") {
+            b"230 Logged in\r\n"
+        } else if upper.starts_with("SYST") {
+            b"215 UNIX Type: L8\r\n"
+        } else if upper.starts_with("PWD") {
+            b"257 \"/\" is current directory\r\n"
+        } else if upper.starts_with("TYPE") {
+            b"200 Type set\r\n"
+        } else if upper.starts_with("CWD") {
+            b"250 Directory changed\r\n"
+        } else if upper.starts_with("QUIT") {
+            let _ = stream.write_all(b"221 Bye\r\n");
+            break;
+        } else {
+            b"502 Command not implemented\r\n"
+        };
+        let _ = stream.write_all(reply);
     }
 }
 

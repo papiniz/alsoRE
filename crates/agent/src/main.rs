@@ -1,7 +1,10 @@
+mod decoys;
 mod fake;
+mod kernel;
 mod machine;
 mod record;
 mod sample;
+mod tls_info;
 mod trace;
 
 use anyhow::{Context, Result};
@@ -109,15 +112,33 @@ fn monitor(config: &Path, out: &Path) -> Result<()> {
     if config.hide_vm {
         machine::disguise();
     }
+    let mut kernel_watch = None;
+    if config.kernel {
+        let package = std::env::current_exe().ok().and_then(|p| p.parent().map(|d| d.join("kernel"))).unwrap_or_default();
+        match kernel::load(&package) {
+            Ok(()) => {
+                kernel_watch = kernel::watch(sink.clone());
+                sink.note("kernel monitor: running");
+            }
+            Err(e) => sink.note(format!("kernel monitor: {e}")),
+        }
+    }
+    let decoys = Arc::new(decoys::plant(&config.profile));
+    if let Some(address) = &decoys.clipboard {
+        machine::clipboard_set(address);
+    }
     let mut interface = None;
     let mut internet = None;
     let capture = out.join("capture.etl");
+    if let Err(e) = machine::run("pktmon", &["start", "--capture", "--pkt-size", "0", "--file-name", &capture.to_string_lossy()]) {
+        sink.note(format!("packet capture: {e}"));
+    }
     if config.fake_network {
         match machine::network(&work, fake::ADDRESS, ADAPTER_MAC) {
             Ok(index) => interface = Some(index),
             Err(e) => sink.note(format!("fake network: {e}")),
         }
-        let net = fake::Internet::new(sink.clone())?;
+        let net = fake::Internet::new(sink.clone(), decoys.clone())?;
         net.start().context("fake network")?;
         let certificate = work.join("root.cer");
         std::fs::write(&certificate, &net.certificate)?;
@@ -126,8 +147,6 @@ fn monitor(config: &Path, out: &Path) -> Result<()> {
         }
         let _ = std::fs::remove_file(certificate);
         internet = Some(net);
-    } else if let Err(e) = machine::run("pktmon", &["start", "--capture", "--pkt-size", "0", "--file-name", &capture.to_string_lossy()]) {
-        sink.note(format!("packet capture: {e}"));
     }
     let mut claimed = HashSet::new();
     if let Some(interface) = &interface {
@@ -218,13 +237,20 @@ fn monitor(config: &Path, out: &Path) -> Result<()> {
     if let Err(e) = keep.save(&out.join("dropped.zip")) {
         sink.note(format!("dropped files: {e}"));
     }
-    if !config.fake_network {
-        let _ = machine::run("pktmon", &["stop"]);
-        if machine::run("pktmon", &["etl2pcap", &capture.to_string_lossy(), "--out", &out.join("capture.pcapng").to_string_lossy()]).is_ok() {
-            let _ = std::fs::remove_file(&capture);
+    let _ = machine::run("pktmon", &["stop"]);
+    if machine::run("pktmon", &["etl2pcap", &capture.to_string_lossy(), "--out", &out.join("capture.pcapng").to_string_lossy()]).is_ok() {
+        let _ = std::fs::remove_file(&capture);
+    }
+    if let Some(before) = &decoys.clipboard {
+        let after = machine::clipboard_get();
+        if after.trim() != before {
+            sink.send(Event::Clipboard { ms: sink.ms(), before: before.clone(), after: after.trim().to_string() });
         }
     }
     thread::sleep(Duration::from_secs(4));
+    if let Some(watch) = kernel_watch {
+        watch.stop();
+    }
     traces.stop();
     done.store(true, Ordering::SeqCst);
     let _ = writer.join();

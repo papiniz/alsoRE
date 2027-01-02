@@ -180,6 +180,9 @@ export default function Triage() {
   const [seconds, setSeconds] = useState(120);
   const [fake, setFake] = useState(true);
   const [hide, setHide] = useState(true);
+  const [profile, setProfile] = useState("all");
+  const [kernel, setKernel] = useState(false);
+  const driver = useLoad<{ ready: boolean; folder: string }>("kernel_state");
   const watched = report && run?.sha256 === report.sha256 ? run : null;
 
   const analyze = async (path: string) => {
@@ -220,7 +223,7 @@ export default function Triage() {
         return;
       }
       if (!fake && !(await confirm({ title: t("run.real"), body: <Warning>{t("run.realWarn")}</Warning>, command: report.path }))) return;
-      const id = await call<string>("monitor_start", { path: report.path, options: { seconds, fakeNetwork: fake, hideVm: hide } });
+      const id = await call<string>("monitor_start", { path: report.path, options: { seconds, fakeNetwork: fake, hideVm: hide, kernel: kernel && driver.data?.ready === true, profile } });
       setRun({ id, sha256: report.sha256 });
       setTab("run");
     } catch (e) {
@@ -317,6 +320,18 @@ export default function Triage() {
                     {t("run.hideVm")}
                   </label>
                   <p className="muted small">{t("run.hideVmNote")}</p>
+                  <label className="check">
+                    <input type="checkbox" checked={kernel} disabled={driver.data?.ready !== true} onChange={(e) => setKernel(e.target.checked)} />
+                    {t("run.kernel")}
+                  </label>
+                  <p className="muted small">{driver.data?.ready ? t("run.kernelNote") : t("run.kernelMissing", { folder: driver.data?.folder ?? "" })}</p>
+                  <h3 className="kit-group">{t("run.profile")}</h3>
+                  <Tabs
+                    value={profile}
+                    onChange={setProfile}
+                    options={(["none", "office", "developer", "crypto", "gamer", "all"] as const).map((p) => [p, t(`run.profile.${p}` as Key)] as [string, string])}
+                  />
+                  <p className="muted small">{t(fake ? "run.profileNote" : "run.profileReal")}</p>
                 </>
               ) : (
                 <>

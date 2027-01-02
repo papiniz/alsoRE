@@ -4,6 +4,7 @@ use std::net::Ipv4Addr;
 use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::time::{SystemTime, UNIX_EPOCH};
 use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, REG_MULTI_SZ};
 use winreg::{RegKey, RegValue, HKEY};
 
@@ -91,6 +92,22 @@ pub fn connections(after: u64) -> (Vec<Connection>, u64) {
     (found, newest.max(after))
 }
 
+pub fn clipboard_set(text: &str) {
+    let _ = Command::new("powershell")
+        .args(["-NoProfile", "-NonInteractive", "-Command", &format!("Set-Clipboard -Value '{}'", text.replace('\'', ""))])
+        .creation_flags(NO_WINDOW)
+        .output();
+}
+
+pub fn clipboard_get() -> String {
+    Command::new("powershell")
+        .args(["-NoProfile", "-NonInteractive", "-Command", "Get-Clipboard -Raw"])
+        .creation_flags(NO_WINDOW)
+        .output()
+        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
+        .unwrap_or_default()
+}
+
 pub fn script_logging() {
     if let Ok((key, _)) = RegKey::predef(HKEY_LOCAL_MACHINE).create_subkey(r"SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging") {
         let _ = key.set_value("EnableScriptBlockLogging", &1u32);
@@ -139,6 +156,12 @@ pub fn disguise() {
         set(HKEY_LOCAL_MACHINE, &path, "DisplayName", name);
     }
 
+    if let Ok((key, _)) = RegKey::predef(HKEY_LOCAL_MACHINE).create_subkey(r"SOFTWARE\Microsoft\Windows NT\CurrentVersion") {
+        let year_ago = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_secs().saturating_sub(380 * 86_400) as u32;
+        let _ = key.set_value("InstallDate", &year_ago);
+    }
+    disk_enum_disguised();
+
     let Some(profile) = std::env::var_os("USERPROFILE").map(PathBuf::from) else { return };
     for (folder, names) in [
         ("Documents", &["Butce-2026.xlsx", "Invoice_0412.pdf", "meeting-notes.txt", "passwords-old.txt", "CV.docx", "project-plan.docx"][..]),
@@ -150,6 +173,22 @@ pub fn disguise() {
         let _ = std::fs::create_dir_all(&dir);
         for (i, name) in names.iter().enumerate() {
             let _ = std::fs::write(dir.join(name), format!("{name}\n").repeat(200 + i * 37));
+        }
+    }
+}
+
+pub fn looks_virtual(value: &str) -> bool {
+    let v = value.to_lowercase().replace(['_', '&'], " ");
+    ["vmware", "vbox", "virtualbox", "qemu", "virtual hd", "virtual disk", "red hat virtio", "xen"].iter().any(|s| v.contains(s))
+}
+
+fn disk_enum_disguised() {
+    let path = r"SYSTEM\CurrentControlSet\Services\Disk\Enum";
+    let Ok(key) = RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey(path) else { return };
+    let names: Vec<String> = key.enum_values().filter_map(|v| Some(v.ok()?.0)).collect();
+    for name in names {
+        if matches!(key.get_value::<String, _>(&name), Ok(value) if looks_virtual(&value)) {
+            set(HKEY_LOCAL_MACHINE, path, &name, r"SCSI\Disk&Ven_ST2000DM&Prod_001-1CH164&Rev_CC27\4&word&0");
         }
     }
 }
@@ -224,6 +263,13 @@ pub fn autostarts() -> Entries {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn recognises_virtual_disk_identifiers() {
+        assert!(looks_virtual(r"SCSI\Disk&Ven_VMware_&Prod_Virtual_disk\5&1a2b3c&0&000000"));
+        assert!(looks_virtual(r"SCSI\Disk&Ven_Msft&Prod_Virtual_Disk\2&1a2b3c&0&000000"));
+        assert!(!looks_virtual(r"SCSI\Disk&Ven_ST2000DM&Prod_001-1CH164\4&word&0"));
+    }
 
     #[test]
     fn reads_outgoing_connections_from_the_security_log() {

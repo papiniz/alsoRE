@@ -1,4 +1,5 @@
 [
+{"id":"alsore-toolkit","host":"ida","name":"alsoRE Toolkit","repo":"papiniz/alsoRE","mode":"bundled","category":"deobfuscation","version":"1.0","description":{"en":"XOR decoder, link and key finder, decrypter, VM dispatcher, stub and handler finder and an automatic VM lifter, in one dock.","tr":"XOR çözücü, link ve anahtar bulucu, şifre çözücü, VM dispatcher, stub ve handler bulucu ve otomatik VM lifter, tek panelde."},"note":{"en":"Open it from Edit, Plugins or press Ctrl-Alt-R.","tr":"Edit, Plugins menüsünden ya da Ctrl-Alt-R ile açın."}},
 {"id":"jsdec","host":"cutter","name":"jsdec","repo":"rizinorg/jsdec","mode":"guide","description":{"en":"Lightweight decompiler for Rizin.","tr":"Rizin için hafif decompiler."}},
 {"id":"rz-ghidra","host":"cutter","name":"rz-ghidra","repo":"rizinorg/rz-ghidra","mode":"guide","description":{"en":"Ghidra decompiler for Rizin (bundled with Cutter).","tr":"Rizin için Ghidra decompiler'ı (Cutter ile gelir)."}},
 {"id":"x64dbgcutter","host":"cutter","name":"x64dbgcutter","repo":"yossizap/x64dbgcutter","mode":"guide","description":{"en":"Sync Cutter with x64dbg.","tr":"Cutter'ı x64dbg ile eşitleme."}},

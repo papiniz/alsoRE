@@ -389,11 +389,18 @@
 .hash { display: block; }
 .triage-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 16px; }
 .button.large { padding: 8px 20px; font-size: 15px; }
-.vt { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: color-mix(in srgb, var(--panel) 86%, transparent); margin-bottom: 8px; }
-.vt h2 { margin: 0 0 6px; }
-.vt .figure { font-size: 40px; }
+.vt { border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; background: color-mix(in srgb, var(--panel) 86%, transparent); margin-bottom: 16px; display: grid; gap: 14px; }
+.vt h2 { margin: 0; }
+.vt .enter { display: grid; gap: 14px; }
+.vt .figure + .muted { margin-top: -10px; }
+.vt p { margin: 0; }
+.vt .figure { font-size: 40px; line-height: 1.1; }
 .vt .figure[data-bad="true"] { color: var(--red-text); }
-.vt-engines { max-height: 180px; overflow-y: auto; margin-top: 8px; }
+.vt .listing > div { padding: 8px 0; gap: 20px; }
+.vt .inline-list { gap: 8px; margin-top: 2px; }
+.vt .inline-list li { padding: 3px 12px; }
+.vt-engines { max-height: 220px; overflow-y: auto; margin-top: 4px; padding-right: 6px; }
+.vt .actions { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
 .splash { position: fixed; inset: 0; z-index: 1000; width: 100vw; height: 100vh; }
 
 .enter { animation: rise 0.3s var(--ease); }

@@ -58,7 +58,7 @@ function Processes({ report }: { report: Report }) {
 
 function Network({ report }: { report: Report }) {
   const { t } = useApp();
-  if (!report.requests.length && !report.connections.length && !report.domains.length) return <p className="empty muted">{t("run.none")}</p>;
+  if (!report.requests.length && !report.connections.length && !report.domains.length && !report.tls.length) return <p className="empty muted">{t("run.none")}</p>;
   return (
     <>
       {report.requests.length > 0 && <h2>{t("run.sent")}</h2>}
@@ -69,11 +69,33 @@ function Network({ report }: { report: Report }) {
             <span className="grow mono address">{r.url}</span>
             <span className="muted small">{bytes(r.size)}</span>
           </summary>
-          <p className="muted small">{r.process}</p>
+          <p className="muted small">
+            {r.process}
+            {r.ja3 && <span className="mono"> · JA3 {r.ja3}</span>}
+          </p>
           {r.headers && <pre className="log">{r.headers.trim()}</pre>}
           {r.body && <pre className="log">{r.body}</pre>}
         </details>
       ))}
+      {report.tls.length > 0 && (
+        <>
+          <h2>{t("run.tls")}</h2>
+          <table className="files">
+            <tbody>
+              {report.tls.map((row, i) => (
+                <tr key={i}>
+                  <td>
+                    <span className="mono">{row.sni ?? t("run.noSni")}</span>
+                    <span className="mono muted small hash">JA3 {row.ja3}</span>
+                  </td>
+                  <td>{!row.completed && <span className="tag bad">{t("run.tlsRejected")}</span>}</td>
+                  <td className="muted">{row.process}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
       {report.connections.length > 0 && (
         <>
           <h2>{t("run.connections")}</h2>
@@ -215,7 +237,7 @@ export default function Behaviour({ id, name }: { id: string; name: string }) {
   const count: Record<View, number> = {
     important: report.findings.length,
     processes: report.processes.length,
-    network: report.requests.length + report.connections.length,
+    network: report.requests.length + report.connections.length + report.tls.length,
     files: report.files.length,
     registry: report.registry.length + report.persistence.length,
   };

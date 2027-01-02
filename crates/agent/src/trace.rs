@@ -300,7 +300,11 @@ fn user(sink: Sink, volumes: Arc<Volumes>) -> Result<UserTrace> {
 
 pub fn holds_secrets(path: &str) -> bool {
     let p = path.to_lowercase();
-    ["\\login data", "\\cookies", "\\web data", "logins.json", "key4.db", "\\local state", "wallet.dat", "\\.ssh\\id_", "\\wallets\\"]
+    [
+        "\\login data", "\\cookies", "\\web data", "logins.json", "key4.db", "\\local state", "wallet.dat", "\\.ssh\\id_", "\\wallets\\", "\\.aws\\credentials", "\\.git-credentials",
+        "\\.npmrc", "\\.docker\\config.json", "\\.env", "\\exodus\\", "\\electrum\\", "\\discord\\local storage", "\\telegram desktop\\tdata", "\\filezilla\\",
+        "loginusers.vdf", "\\vpn\\credentials", "\\accounts.txt", "wallet backup", "\\local extension settings\\",
+    ]
         .iter()
         .any(|s| p.contains(s))
 }

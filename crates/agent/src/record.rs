@@ -37,6 +37,8 @@ impl Recorder {
             return if matches!(event, Note { .. }) { vec![event] } else { Vec::new() };
         }
         match &event {
+            Kernel { ppid, .. } => return if self.tree.has(*ppid) { vec![event] } else { Vec::new() },
+            Driver { .. } => return vec![event],
             Process { pid, ppid, image, .. } => {
                 self.baseline.remove(pid);
                 self.parents.insert(*pid, *ppid);
@@ -58,7 +60,7 @@ impl Recorder {
             return Vec::new();
         }
         self.tree.observe(&event);
-        let always = matches!(event, Connect { .. } | Http { .. } | Raw { .. });
+        let always = matches!(event, Connect { .. } | Http { .. } | Raw { .. } | Tls { .. });
         if let Some(pid) = event.pid().filter(|pid| !always && !self.tree.has(*pid)) {
             if !self.baseline.contains(&pid) && self.held.len() < 500 {
                 let waiting = self.held.entry(pid).or_default();
@@ -104,6 +106,7 @@ impl Recorder {
             Image { pid, path, .. } => format!("i{pid}{path}"),
             Wmi { pid, query, .. } => format!("w{pid}{query}"),
             Inject { pid, target, .. } => format!("j{pid}>{target}"),
+            Hit { from, label, .. } => format!("h{from}{label}"),
             _ => return false,
         };
         self.seen.len() >= 200_000 || !self.seen.insert(key)
