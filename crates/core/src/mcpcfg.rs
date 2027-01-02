@@ -20,6 +20,7 @@ pub enum Format {
     McpServers,
     CodexToml,
     OpenCode,
+    Cordis,
 }
 
 fn parse_root(text: &str) -> Result<CstRootNode> {
@@ -64,7 +65,7 @@ fn servers_object(root: &CstRootNode, format: Format) -> Result<(CstObject, bool
                 Ok((child_object(&mcp, "servers")?, false))
             }
         }
-        Format::CodexToml => bail!("not a JSON format"),
+        Format::CodexToml | Format::Cordis => bail!("not a JSON format"),
     }
 }
 
@@ -109,8 +110,71 @@ fn toml_doc(text: &str) -> Result<DocumentMut> {
     text.parse::<DocumentMut>().context("config.toml is not valid TOML")
 }
 
+// Freepi Desktop's dsh profile is a YAML list of loader rows (cordis.patch.yml).
+// One row per MCP server, named @deepseek-ai/dsh-mcp-client, keyed by config.serverName.
+const CORDIS_MCP: &str = "@deepseek-ai/dsh-mcp-client";
+
+fn yml_get<'a>(value: &'a serde_yaml::Value, key: &str) -> Option<&'a serde_yaml::Value> {
+    value.as_mapping()?.get(serde_yaml::Value::String(key.to_string()))
+}
+
+fn cordis_rows(text: &str) -> Result<Vec<serde_yaml::Value>> {
+    if text.trim().is_empty() {
+        return Ok(Vec::new());
+    }
+    let value: serde_yaml::Value = serde_yaml::from_str(text).context("cordis.patch.yml is not valid YAML")?;
+    match value {
+        serde_yaml::Value::Null => Ok(Vec::new()),
+        serde_yaml::Value::Sequence(rows) => Ok(rows),
+        _ => bail!("cordis.patch.yml root is not a list"),
+    }
+}
+
+fn cordis_row_name(row: &serde_yaml::Value) -> Option<String> {
+    if yml_get(row, "name").and_then(|v| v.as_str()) != Some(CORDIS_MCP) {
+        return None;
+    }
+    yml_get(yml_get(row, "config")?, "serverName")
+        .and_then(|v| v.as_str())
+        .map(String::from)
+}
+
+fn cordis_row(name: &str, spec: &McpSpec) -> serde_yaml::Value {
+    let mut config = serde_yaml::Mapping::new();
+    config.insert("serverName".into(), name.into());
+    config.insert("transport".into(), "stdio".into());
+    config.insert("command".into(), spec.command.as_str().into());
+    config.insert(
+        "args".into(),
+        serde_yaml::Value::Sequence(spec.args.iter().map(|a| a.as_str().into()).collect()),
+    );
+    if !spec.env.is_empty() {
+        let mut env = serde_yaml::Mapping::new();
+        for (k, v) in &spec.env {
+            env.insert(k.as_str().into(), v.as_str().into());
+        }
+        config.insert("env".into(), serde_yaml::Value::Mapping(env));
+    }
+    config.insert("failOnStartupError".into(), false.into());
+    let mut reconnect = serde_yaml::Mapping::new();
+    reconnect.insert("enabled".into(), true.into());
+    config.insert("reconnect".into(), serde_yaml::Value::Mapping(reconnect));
+
+    let mut row = serde_yaml::Mapping::new();
+    row.insert("id".into(), format!("alsore-mcp-{name}").into());
+    row.insert("name".into(), CORDIS_MCP.into());
+    row.insert("config".into(), serde_yaml::Value::Mapping(config));
+    serde_yaml::Value::Mapping(row)
+}
+
 pub fn set_server(format: Format, text: Option<&str>, name: &str, spec: &McpSpec) -> Result<String> {
     let text = text.unwrap_or("").trim_start_matches('\u{feff}');
+    if format == Format::Cordis {
+        let mut rows = cordis_rows(text)?;
+        rows.retain(|row| cordis_row_name(row).as_deref() != Some(name));
+        rows.push(cordis_row(name, spec));
+        return serde_yaml::to_string(&rows).context("cannot write cordis.patch.yml");
+    }
     if format == Format::CodexToml {
         let mut doc = toml_doc(text)?;
         let servers = doc.entry("mcp_servers").or_insert_with(|| {
@@ -150,6 +214,15 @@ pub fn remove_server(format: Format, text: &str, name: &str) -> Result<Option<St
     if get_server(format, text, name)?.is_none() {
         return Ok(None);
     }
+    if format == Format::Cordis {
+        let mut rows = cordis_rows(text)?;
+        let before = rows.len();
+        rows.retain(|row| cordis_row_name(row).as_deref() != Some(name));
+        if rows.len() == before {
+            return Ok(None);
+        }
+        return serde_yaml::to_string(&rows).context("cannot write cordis.patch.yml").map(Some);
+    }
     if format == Format::CodexToml {
         let mut doc = toml_doc(text)?;
         if let Some(servers) = doc.get_mut("mcp_servers").and_then(Item::as_table_like_mut) {
@@ -187,6 +260,33 @@ pub fn servers(format: Format, text: &str) -> Result<BTreeMap<String, McpSpec>> 
     let text = text.trim_start_matches('\u{feff}');
     let mut out = BTreeMap::new();
     if text.trim().is_empty() {
+        return Ok(out);
+    }
+    if format == Format::Cordis {
+        for row in cordis_rows(text)? {
+            let Some(name) = cordis_row_name(&row) else { continue };
+            let config = yml_get(&row, "config");
+            let command = config
+                .and_then(|c| yml_get(c, "command"))
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+            let args = config
+                .and_then(|c| yml_get(c, "args"))
+                .and_then(|v| v.as_sequence())
+                .map(|a| a.iter().filter_map(|v| v.as_str().map(String::from)).collect())
+                .unwrap_or_default();
+            let env = config
+                .and_then(|c| yml_get(c, "env"))
+                .and_then(|v| v.as_mapping())
+                .map(|m| {
+                    m.iter()
+                        .filter_map(|(k, v)| Some((k.as_str()?.to_string(), v.as_str()?.to_string())))
+                        .collect()
+                })
+                .unwrap_or_default();
+            out.insert(name, McpSpec { command, args, env });
+        }
         return Ok(out);
     }
     let value: Value = if format == Format::CodexToml {
@@ -308,5 +408,14 @@ mod tests {
     #[test]
     fn removing_a_missing_server_changes_nothing() {
         assert!(remove_server(Format::McpServers, "{}", "nope").unwrap().is_none());
+    }
+
+    #[test]
+    fn cordis_row_round_trip_keeps_other_rows() {
+        let before = "- id: agent-default-model\n  name: \"@deepseek-ai/dsh-agent-default-model\"\n  config:\n    model: x\n";
+        let after = round_trip(Format::Cordis, before, &["agent-default-model"]);
+        assert!(after.contains("@deepseek-ai/dsh-mcp-client"));
+        assert!(after.contains("serverName: mine"));
+        assert!(set_server(Format::Cordis, Some("[]\n"), "mine", &spec()).is_ok());
     }
 }

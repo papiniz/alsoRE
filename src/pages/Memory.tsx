@@ -5,13 +5,15 @@ import { useApp, useLoad } from "../context";
 import { bytes, diffLines, relative } from "../format";
 import { Button, Categories, Chip, Loaded, Logo, Modal, Page, Row, SearchBox, Tabs, Warning } from "../ui";
 
-const ruleAgents: AgentId[] = ["claude-code", "codex", "opencode", "antigravity"];
+const ruleAgents: AgentId[] = ["claude-code", "codex", "opencode", "antigravity", "freepi", "freepi-desktop"];
 const accounts: Record<AgentId, string> = {
   "claude-code": "anthropics",
   codex: "openai",
   opencode: "anomalyco",
   antigravity: "google-antigravity",
   "antigravity-ide": "google-antigravity",
+  freepi: "freepi",
+  "freepi-desktop": "freepi",
 };
 type Tab = "current" | "rules" | "files" | "history";
 

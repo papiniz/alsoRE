@@ -11,15 +11,19 @@ pub enum AgentId {
     Opencode,
     Antigravity,
     AntigravityIde,
+    Freepi,
+    FreepiDesktop,
 }
 
 impl AgentId {
-    pub const ALL: [AgentId; 5] = [
+    pub const ALL: [AgentId; 7] = [
         AgentId::ClaudeCode,
         AgentId::Codex,
         AgentId::Opencode,
         AgentId::Antigravity,
         AgentId::AntigravityIde,
+        AgentId::Freepi,
+        AgentId::FreepiDesktop,
     ];
 
     pub fn key(self) -> &'static str {
@@ -29,6 +33,8 @@ impl AgentId {
             AgentId::Opencode => "opencode",
             AgentId::Antigravity => "antigravity",
             AgentId::AntigravityIde => "antigravity-ide",
+            AgentId::Freepi => "freepi",
+            AgentId::FreepiDesktop => "freepi-desktop",
         }
     }
 
@@ -39,6 +45,8 @@ impl AgentId {
             AgentId::Opencode => "OpenCode",
             AgentId::Antigravity => "Antigravity",
             AgentId::AntigravityIde => "Antigravity IDE",
+            AgentId::Freepi => "Freepi",
+            AgentId::FreepiDesktop => "Freepi Desktop",
         }
     }
 
@@ -50,6 +58,7 @@ impl AgentId {
         match self {
             AgentId::Codex => Format::CodexToml,
             AgentId::Opencode => Format::OpenCode,
+            AgentId::FreepiDesktop => Format::Cordis,
             _ => Format::McpServers,
         }
     }
@@ -68,6 +77,8 @@ impl AgentId {
                 }
             }
             AgentId::Antigravity | AgentId::AntigravityIde => env.home.join(".gemini/config/mcp_config.json"),
+            AgentId::Freepi => env.home.join(".free-pi/agent/mcp.json"),
+            AgentId::FreepiDesktop => env.home.join(".dsh/profiles/desktop/cordis.patch.yml"),
         }
     }
 
@@ -77,6 +88,8 @@ impl AgentId {
             AgentId::Codex => env.codex_home.join("AGENTS.md"),
             AgentId::Opencode => env.home.join(".config/opencode/AGENTS.md"),
             AgentId::Antigravity | AgentId::AntigravityIde => env.home.join(".gemini/GEMINI.md"),
+            AgentId::Freepi => env.home.join(".free-pi/agent/AGENTS.md"),
+            AgentId::FreepiDesktop => env.home.join(".dsh/AGENTS.md"),
         }
     }
 
@@ -95,6 +108,12 @@ impl AgentId {
             }
             AgentId::AntigravityIde => {
                 env.home.join(".antigravity-ide").is_dir() || programs.join("Antigravity IDE").is_dir()
+            }
+            AgentId::Freepi => {
+                env.home.join(".free-pi/agent").is_dir() || proc::which("free-pi-cli").is_some()
+            }
+            AgentId::FreepiDesktop => {
+                env.home.join(".dsh/profiles/desktop").is_dir() || env.local_app_data.join("Programs/Freepi Desktop").is_dir()
             }
         }
     }

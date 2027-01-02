@@ -150,6 +150,14 @@ fn skill_files(env: &Env, agent: AgentId, skill: &SkillItem, plugin: bool) -> Ve
             })
             .unwrap_or_default(),
         AgentId::Opencode => under(env.home.join(".config/opencode/skills")),
+        AgentId::Freepi if skill.kind == "command" => main()
+            .map(|text| {
+                let path = env.home.join(".free-pi/agent/prompts").join(format!("{}.md", skill.id));
+                vec![(path, text)]
+            })
+            .unwrap_or_default(),
+        AgentId::Freepi => under(env.home.join(".free-pi/agent/skills")),
+        AgentId::FreepiDesktop => under(env.home.join(".agents/skills")),
         AgentId::Antigravity | AgentId::AntigravityIde if plugin => {
             let root = env.home.join(".gemini/config/plugins").join(PLUGIN_NAME);
             let mut files = under(root.join("skills"));
@@ -323,6 +331,37 @@ mod tests {
         assert!(!ours.exists());
         assert!(env.home.join(".claude/skills").is_dir());
         assert_eq!(std::fs::read_to_string(theirs).unwrap(), "their own triage");
+    }
+
+    #[test]
+    fn freepi_plugin_writes_commands_as_prompt_templates() {
+        let env = crate::paths::temp_env("inst-freepi");
+        let exe = env.home.join("compact-mcp.exe");
+        let skills = catalog::skills(&env).unwrap();
+        install_plugin(&env, &skills, AgentId::Freepi, &exe).unwrap();
+        let prompt = env.home.join(".free-pi/agent/prompts/triage.md");
+        assert!(prompt.exists());
+        let mcp = env.home.join(".free-pi/agent/mcp.json");
+        assert!(std::fs::read_to_string(&mcp).unwrap().contains("re-gateway"));
+        remove_plugin(&env, AgentId::Freepi).unwrap();
+        assert!(!prompt.exists());
+        assert!(!std::fs::read_to_string(&mcp).unwrap().contains("re-gateway"));
+    }
+
+    #[test]
+    fn freepi_desktop_plugin_writes_cordis_rows_and_shared_skills() {
+        let env = crate::paths::temp_env("inst-freepi-desktop");
+        let exe = env.home.join("compact-mcp.exe");
+        let skills = catalog::skills(&env).unwrap();
+        install_plugin(&env, &skills, AgentId::FreepiDesktop, &exe).unwrap();
+        let patch = env.home.join(".dsh/profiles/desktop/cordis.patch.yml");
+        let text = std::fs::read_to_string(&patch).unwrap();
+        assert!(text.contains("@deepseek-ai/dsh-mcp-client"));
+        assert!(text.contains("serverName: re-gateway"));
+        assert!(env.home.join(".agents/skills/triage/SKILL.md").exists());
+        remove_plugin(&env, AgentId::FreepiDesktop).unwrap();
+        assert!(!std::fs::read_to_string(&patch).unwrap().contains("re-gateway"));
+        assert!(!env.home.join(".agents/skills/triage/SKILL.md").exists());
     }
 
     #[test]

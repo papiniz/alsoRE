@@ -1,6 +1,6 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 
-export type AgentId = "claude-code" | "codex" | "opencode" | "antigravity" | "antigravity-ide";
+export type AgentId = "claude-code" | "codex" | "opencode" | "antigravity" | "antigravity-ide" | "freepi" | "freepi-desktop";
 
 export const agentNames: Record<AgentId, string> = {
   "claude-code": "Claude Code",
@@ -8,6 +8,8 @@ export const agentNames: Record<AgentId, string> = {
   opencode: "OpenCode",
   antigravity: "Antigravity",
   "antigravity-ide": "Antigravity IDE",
+  freepi: "Freepi",
+  "freepi-desktop": "Freepi Desktop",
 };
 export const allAgents = Object.keys(agentNames) as AgentId[];
 
