@@ -2,7 +2,7 @@ import { agentNames, call, type AgentId, type Outcome, type Plugins as PluginsDa
 import { useApp, useLoad } from "../context";
 import { Button, Loaded, Logo, Page, Row } from "../ui";
 
-const accounts: Record<string, string> = { "claude-code": "anthropics", codex: "openai", opencode: "anomalyco", antigravity: "google-antigravity", "antigravity-ide": "google-antigravity" };
+const accounts: Record<string, string> = { "claude-code": "anthropics", codex: "openai", opencode: "anomalyco", antigravity: "google-antigravity", "antigravity-ide": "google-antigravity", freepi: "freepi", "freepi-desktop": "freepi" };
 
 export default function Plugins() {
   const { t, confirm, notify, explain, finished } = useApp();

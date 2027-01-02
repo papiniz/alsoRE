@@ -57,7 +57,7 @@ fn file_name(path: &Path) -> String {
 
 pub fn list(env: &Env, projects: &[PathBuf]) -> Vec<MemoryFile> {
     let mut out = Vec::new();
-    for agent in [AgentId::ClaudeCode, AgentId::Codex, AgentId::Opencode, AgentId::Antigravity] {
+    for agent in [AgentId::ClaudeCode, AgentId::Codex, AgentId::Opencode, AgentId::Antigravity, AgentId::Freepi, AgentId::FreepiDesktop] {
         let rules = agent.rules_path(env);
         let label = file_name(&rules);
         out.push(describe(agent, rules, label, "rules"));
@@ -204,7 +204,7 @@ pub struct Change {
 
 pub fn preview(env: &Env, rules: &[Rule]) -> Result<Vec<Change>> {
     let mut out = Vec::new();
-    for agent in [AgentId::ClaudeCode, AgentId::Codex, AgentId::Opencode, AgentId::Antigravity] {
+    for agent in [AgentId::ClaudeCode, AgentId::Codex, AgentId::Opencode, AgentId::Antigravity, AgentId::Freepi, AgentId::FreepiDesktop] {
         let mine: Vec<&Rule> = rules
             .iter()
             .filter(|r| !r.text.trim().is_empty() && r.agents.iter().any(|a| group(*a) == agent))
@@ -457,6 +457,8 @@ fn skill_roots(env: &Env, agent: AgentId) -> Vec<PathBuf> {
         AgentId::ClaudeCode => vec![home.join(".claude/skills")],
         AgentId::Codex => vec![home.join(".agents/skills"), env.codex_home.join("skills")],
         AgentId::Opencode => vec![home.join(".config/opencode/skills")],
+        AgentId::Freepi => vec![home.join(".free-pi/agent/skills")],
+        AgentId::FreepiDesktop => vec![home.join(".agents/skills")],
         AgentId::Antigravity | AgentId::AntigravityIde => {
             let mut roots = vec![home.join(".gemini/config/skills")];
             for plugin in std::fs::read_dir(home.join(".gemini/config/plugins")).into_iter().flatten().flatten() {

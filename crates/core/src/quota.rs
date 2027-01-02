@@ -471,6 +471,7 @@ pub fn local(env: &Env, agent: AgentId) -> AgentQuota {
             }
         }
         AgentId::Antigravity | AgentId::AntigravityIde => {}
+        AgentId::Freepi | AgentId::FreepiDesktop => {}
     }
     out
 }
@@ -480,7 +481,7 @@ pub async fn add_live(env: &Env, quota: &mut AgentQuota) {
         AgentId::ClaudeCode => claude_remote(env).await,
         AgentId::Codex => codex_remote(env).await,
         AgentId::Antigravity | AgentId::AntigravityIde => antigravity_remote(env).await,
-        AgentId::Opencode => return,
+        AgentId::Opencode | AgentId::Freepi | AgentId::FreepiDesktop => return,
     };
     match result {
         Ok(windows) if !windows.is_empty() => {
