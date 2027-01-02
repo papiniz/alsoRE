@@ -4,6 +4,7 @@
 Sandbox when you need to, and connect your coding agents and local models to the same setup.
 
 [Download for Windows](https://github.com/papiniz/alsoRE/releases/latest/download/alsoRE-Setup.exe) ·
+[Portable zip](https://github.com/papiniz/alsoRE/releases/latest/download/alsoRE-Portable.zip) ·
 [Website](https://papiniz.github.io/alsoRE/)
 
 ![App store](docs/img/store.png)
